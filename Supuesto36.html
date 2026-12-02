@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Interactivo AGE C1 — Gestión Financiera: Supuesto Práctico nº 36</title>
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border-color: #e2e8f0;
+      --border-hover: #94a3b8;
+
+      /* Feedback colors */
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #7f1d1d;
+
+      --blue-bg: #dbeafe;
+      --blue-border: #2563eb;
+      --blue-text: #1e3a8a;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 100px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Sticky Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 300px;
+      min-width: 180px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 28px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Hero / Case Card */
+    .case-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .case-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .case-category {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .case-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .case-subtitle {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .toggle-case-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toggle-case-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .case-body {
+      padding: 24px 28px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .case-body.collapsed {
+      display: none;
+    }
+
+    .case-body p {
+      margin-bottom: 13px;
+      color: #1e293b;
+      font-size: 0.98rem;
+      text-align: justify;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Key Figures Strip */
+    .key-data-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      background: var(--bg-subtle);
+      padding: 14px 28px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .data-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.82rem;
+    }
+
+    .data-pill span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .data-pill strong {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-card.card-correct {
+      border-left: 5px solid var(--green-border);
+    }
+
+    .question-card.card-incorrect {
+      border-left: 5px solid var(--red-border);
+    }
+
+    .question-card.card-blank {
+      border-left: 5px solid var(--blue-border);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-number {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-status-badge {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .q-status-badge.status-correct {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .q-status-badge.status-incorrect {
+      display: inline-block;
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    .q-status-badge.status-blank {
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+
+    .question-text {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.48;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .option-label:hover:not(.locked) {
+      border-color: #3b82f6;
+      background: #f8fafc;
+    }
+
+    .option-label.selected:not(.locked) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-label.locked {
+      cursor: default;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-label.locked input[type="radio"] {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 22px;
+      flex-shrink: 0;
+    }
+
+    .option-content {
+      flex: 1;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    /* Accounting breakdown table inside Q7 options */
+    .doc-table {
+      width: 100%;
+      max-width: 340px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .doc-table td {
+      padding: 3px 8px;
+      border-bottom: 1px dashed rgba(100, 116, 139, 0.25);
+    }
+
+    .doc-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .doc-table td:first-child {
+      font-weight: 700;
+      width: 65px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .doc-table td:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Feedback States for Options */
+    .option-label.option-correct {
+      background-color: var(--green-bg) !important;
+      border-color: var(--green-border) !important;
+      color: var(--green-text) !important;
+      font-weight: 600;
+    }
+
+    .option-label.option-correct .option-letter,
+    .option-label.option-correct .option-content {
+      color: var(--green-text) !important;
+    }
+
+    .option-label.option-incorrect {
+      background-color: var(--red-bg) !important;
+      border-color: var(--red-border) !important;
+      color: var(--red-text) !important;
+      font-weight: 600;
+    }
+
+    .option-label.option-incorrect .option-letter,
+    .option-label.option-incorrect .option-content {
+      color: var(--red-text) !important;
+    }
+
+    .option-label.option-solution {
+      background-color: var(--blue-bg) !important;
+      border-color: var(--blue-border) !important;
+      color: var(--blue-text) !important;
+      font-weight: 600;
+    }
+
+    .option-label.option-solution .option-letter,
+    .option-label.option-solution .option-content {
+      color: var(--blue-text) !important;
+    }
+
+    .option-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: auto;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .tag-correct {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .tag-incorrect {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .tag-solution {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e40af;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      color: #1e293b;
+      line-height: 1.55;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Results Summary Panel */
+    .results-panel {
+      display: none;
+      background: #ffffff;
+      border: 2px solid #1e40af;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .results-panel.visible {
+      display: block;
+    }
+
+    .results-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .results-header h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .results-header p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      padding: 18px 14px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1.5px solid transparent;
+    }
+
+    .stat-box.stat-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .stat-box.stat-incorrect {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .stat-box.stat-blank {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: var(--blue-text);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .score-note {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .score-note strong {
+      color: var(--text-main);
+    }
+
+    /* Floating / Fixed Bottom Action Bar */
+    .action-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-color);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 12px 18px;
+    }
+
+    .action-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.38);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 640px) {
+      .case-header {
+        padding: 20px;
+      }
+
+      .case-header h1 {
+        font-size: 1.3rem;
+      }
+
+      .case-body {
+        padding: 18px 20px;
+      }
+
+      .key-data-strip {
+        padding: 12px 20px;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .question-card {
+        padding: 18px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .action-bar-inner {
+        flex-direction: row;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 12px 14px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Progress Header -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span class="brand-badge">Oposiciones AGE · C1</span>
+        <span class="brand-title">Supuesto Práctico nº 36</span>
+      </div>
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">0 / 20 respondidas</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Enunciado del Supuesto -->
+    <section class="case-card" aria-labelledby="caseTitle">
+      <div class="case-header">
+        <div>
+          <div class="case-category">Gestión Financiera</div>
+          <h1 id="caseTitle">Supuesto práctico nº 36</h1>
+          <div class="case-subtitle">Cuerpo General Administrativo de la Administración del Estado (Subgrupo C1)</div>
+        </div>
+        <button type="button" class="toggle-case-btn" id="toggleCaseBtn">Ocultar enunciado</button>
+      </div>
+
+      <div class="key-data-strip">
+        <div class="data-pill">
+          <span>Ejercicio / Servicio</span>
+          <strong>2025 · Servicio 01</strong>
+        </div>
+        <div class="data-pill">
+          <span>Crédito Inicial / Déficit</span>
+          <strong>6.000.000 € / -900.000 €</strong>
+        </div>
+        <div class="data-pill">
+          <span>Autorización / Adjudicación</span>
+          <strong>6.900.000 € / 6.600.000 €</strong>
+        </div>
+        <div class="data-pill">
+          <span>Donación Mobiliario</span>
+          <strong>30.000 € (Julio)</strong>
+        </div>
+      </div>
+
+      <div class="case-body" id="caseBody">
+        <p>Con cargo al ejercicio presupuestario del año 2025 se han de realizar una serie de gastos en el Ministerio de Educación, Formación Profesional y Deportes dentro de un determinado servicio (01).</p>
+        <p>El primer gasto a realizar está presupuestado en 6.000.000 euros dentro del concepto 620 "Inversiones nuevas asociadas al funcionamiento operativo de los servicios", para la construcción de un nuevo edificio donde ubicar servicios que mejorarán el funcionamiento interno de este Ministerio.</p>
+        <p>El crédito asignado, perteneciente al programa 421 A "Dirección y Servicios Generales de la Educación", resulta insuficiente en 900.000 euros.</p>
+        <p>Dentro del presupuesto asignado al Ministerio y al mismo servicio existe remanente, que no va a ser utilizado en el ejercicio, por importe de 1.202.024 euros pertenecientes al programa 422E "Educación Especial", dentro del concepto 230 "Dietas".</p>
+        <p>A fin de utilizar este remanente para cubrir la insuficiencia, el Ministerio inicia el oportuno expediente de modificación presupuestaria.</p>
+        <p>Con objeto de realizar la construcción, se autoriza el gasto en 6.900.000 euros, adjudicándose posteriormente el contrato de 6.600.000 euros, en el mes de junio.</p>
+        <p>En el mes de agosto se produce la primera certificación de obra por 3.300.000 euros, reconociéndole la obligación y efectuándose a continuación el correspondiente pago.</p>
+        <p>La segunda y última certificación de obra se produce en el mes de noviembre, reconociéndose la obligación y no llevándose a cabo el pago hasta el ejercicio siguiente.</p>
+        <p>Con 30.000 euros que dona un particular, se contrata la adquisición de mobiliario con una empresa de muebles en el mes de julio, comprometiéndose a su entrega antes del mes de noviembre, pero por diversas causas justificadas el ejercicio presupuestario termina sin que la empresa haya concluido la entrega.</p>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <form id="quizForm" novalidate></form>
+
+    <!-- Results Summary Panel -->
+    <section class="results-panel" id="resultsPanel" aria-live="polite">
+      <div class="results-header">
+        <h2>Resultados del Supuesto Práctico nº 36</h2>
+        <p>Revisa debajo de cada pregunta la justificación normativa detallada.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box stat-correct">
+          <div class="stat-value" id="totalCorrect">0</div>
+          <div class="stat-label">Aciertos totales</div>
+        </div>
+        <div class="stat-box stat-incorrect">
+          <div class="stat-value" id="totalIncorrect">0</div>
+          <div class="stat-label">Errores totales</div>
+        </div>
+        <div class="stat-box stat-blank">
+          <div class="stat-value" id="totalBlank">0</div>
+          <div class="stat-label">Preguntas en blanco</div>
+        </div>
+      </div>
+      <div class="score-note" id="scoreNote"></div>
+    </section>
+  </main>
+
+  <!-- Action Buttons Bar -->
+  <div class="action-bar">
+    <div class="action-bar-inner">
+      <button type="button" class="btn btn-primary" id="gradeBtn">Corregir Test</button>
+      <button type="button" class="btn btn-secondary" id="resetBtn">Reiniciar Test</button>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        number: 1,
+        question: "1. ¿Qué expediente de modificación presupuestaria habrá iniciado el Ministerio para cubrir su insuficiencia de crédito?:",
+        options: {
+          a: "Suplemento de crédito, por tratarse de un gasto urgente, en el que resulta insuficiente el crédito inicialmente asignado en la Ley de Presupuestos.",
+          b: "Incorporación de créditos, pues pasaremos crédito perteneciente a un concepto presupuestario a otro que inicialmente resulta insuficiente.",
+          c: "Transferencia de crédito, ya que la insuficiencia de un concepto se cubre con remanente existente en otro concepto ambos pertenecientes al mismo ejercicio presupuestario.",
+          d: "Crédito extraordinario, pues no se encontraba presupuestado un gasto de 6.900.000 euros."
+        },
+        correct: "c",
+        explanation: "De conformidad con el artículo 52.1 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), las transferencias son traspasos de dotaciones entre créditos, pudiendo realizarse entre los diferentes créditos del presupuesto incluso con la creación de créditos nuevos en el caso de los destinados a compra de bienes corrientes y servicios o inversiones reales. Al existir crédito disponible (remanente no utilizado) en otro concepto y programa dentro del mismo ejercicio presupuestario (concepto 230 del programa 422E), la insuficiencia del concepto 620 se cubre mediante una transferencia de crédito, sin necesidad de acudir a un suplemento de crédito o crédito extraordinario (art. 55 LGP)."
+      },
+      {
+        number: 2,
+        question: "2. Indique el órgano competente para autorizar la modificación presupuestaria de la que habla la anterior pregunta, según la Ley General Presupuestaria:",
+        options: {
+          a: "El Ministro de Hacienda, ya que la modificación presupuestaria afecta a un mismo departamento ministerial y al capítulo 6 \"Inversiones Reales\".",
+          b: "El Ministro de Educación, Formación Profesional y Deportes.",
+          c: "El Ministro del departamento, pues el presupuesto de ejecución del contrato no supera 12.020.242 euros.",
+          d: "El Ministro de Hacienda, pues se trata del mismo departamento ministerial y de gastos que afectan a dos programas distintos."
+        },
+        correct: "b",
+        explanation: "Según el artículo 63.1.a) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), los titulares de los distintos ministerios pueden autorizar, previo informe favorable de la Intervención Delegada competente en el ministerio, las transferencias entre créditos de un mismo programa o entre programas de un mismo servicio, siempre que no afecten a los créditos de personal (Capítulo 1) ni incrementen los créditos enumerados en el artículo 43.2 LGP. Dado que ambos programas (421A y 422E) pertenecen al mismo Ministerio y al mismo servicio (01), y no se minoran créditos del Capítulo 1, es competente el Ministro de Educación, Formación Profesional y Deportes."
+      },
+      {
+        number: 3,
+        question: "3. ¿Qué documento contable ha de expedirse previamente a la autorización de la modificación presupuestaria?:",
+        options: {
+          a: "MC.",
+          b: "MD.",
+          c: "RC.",
+          d: "PR."
+        },
+        correct: "c",
+        explanation: "Conforme a la Orden del Ministerio de Economía y Hacienda de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Regla 77 y siguientes), con carácter previo a la autorización de una transferencia de crédito debe expedirse un documento contable RC (Retención de Crédito para transferencias) sobre la aplicación presupuestaria que va a ceder crédito, garantizando así la existencia de saldo disponible e inmovilizándolo durante la tramitación del expediente."
+      },
+      {
+        number: 4,
+        question: "4. ¿Qué documento contable habrá de utilizarse para instrumentar la modificación presupuestaria?:",
+        options: {
+          a: "MC de transferencia positiva y MD de negativa.",
+          b: "MC de transferencias.",
+          c: "RC de transferencias.",
+          d: "MC de transferencia positiva y MC de negativa."
+        },
+        correct: "d",
+        explanation: "De acuerdo con la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Orden de 1 de febrero de 1996, Reglas 78 y 79), una vez acordada la transferencia de crédito, esta se instrumenta y contabiliza mediante la expedición de documentos contables MC (Modificación de Crédito): concretamente, un documento MC de transferencia positiva (para incrementar el crédito en la aplicación receptora) y un documento MC de transferencia negativa (para minorar definitivamente el crédito previamente retenido en la aplicación cedente)."
+      },
+      {
+        number: 5,
+        question: "5. ¿Cuál de los siguientes informes no habrá sido preceptivo en el expediente de modificación?:",
+        options: {
+          a: "Intervención Delegada.",
+          b: "Consejo de Estado.",
+          c: "Oficina Presupuestaria.",
+          d: "Certificado de existencia de crédito."
+        },
+        correct: "b",
+        explanation: "Conforme al artículo 63.1 de la Ley 47/2003, General Presupuestaria (LGP), y al Real Decreto 2855/1979, de 21 de diciembre, por el que se crean las Oficinas Presupuestarias, en los expedientes de transferencia de crédito autorizados por los Ministros son preceptivos el certificado de existencia de saldo disponible (documento RC), el informe de la Oficina Presupuestaria del departamento y el informe favorable de la Intervención Delegada. El dictamen del Consejo de Estado (Ley Orgánica 3/1980, de 22 de abril) no es preceptivo para este procedimiento."
+      },
+      {
+        number: 6,
+        question: "6. Según la Ley General Presupuestaria, ¿habría autorizado la modificación el mismo órgano si la insuficiencia se hubiese cubierto con créditos del Capítulo 1?:",
+        options: {
+          a: "Sí, en todo caso.",
+          b: "No, habría sido competente el Ministro de Educación, Formación Profesional y Deportes.",
+          c: "Sí, seguiría autorizando el Ministro de Hacienda.",
+          d: "No."
+        },
+        correct: "d",
+        explanation: "El artículo 63.1.a) de la Ley 47/2003, General Presupuestaria (LGP), excluye expresamente de la competencia de los Ministros las transferencias que afecten a créditos de personal (Capítulo 1). Si la transferencia afecta a créditos del Capítulo 1, la competencia para autorizarla corresponde al Ministro de Hacienda en virtud del artículo 62.1.a) de la LGP. Por ello, no la habría autorizado el mismo órgano."
+      },
+      {
+        number: 7,
+        question: "7. ¿Qué documentos contables se habrán expedido durante el ejercicio 2025 dentro del gasto para la construcción del edificio?:",
+        options: {
+          a: `<table class="doc-table">
+                <tr><td>RC</td><td>6.900.000 euros</td></tr>
+                <tr><td>A</td><td>6.900.000 euros</td></tr>
+                <tr><td>D</td><td>6.600.000 euros</td></tr>
+                <tr><td>A/</td><td>300.000 euros.</td></tr>
+                <tr><td>RC/</td><td>300.000 euros.</td></tr>
+                <tr><td>OK</td><td>3.300.000 euros</td></tr>
+                <tr><td>OK</td><td>3.300.000 euros</td></tr>
+              </table>`,
+          b: `<table class="doc-table">
+                <tr><td>RC</td><td>6.900.000 euros.</td></tr>
+                <tr><td>A</td><td>6.900.000 euros.</td></tr>
+                <tr><td>D</td><td>6.600.000 euros.</td></tr>
+                <tr><td>A/</td><td>300.000 euros.</td></tr>
+                <tr><td>OK</td><td>3.300.000 euros.</td></tr>
+                <tr><td>OK/</td><td>3.300.000 euros.</td></tr>
+              </table>`,
+          c: `<table class="doc-table">
+                <tr><td>RC</td><td>6.900.000 euros.</td></tr>
+                <tr><td>AD</td><td>6.900.000 euros.</td></tr>
+                <tr><td>RC/</td><td>300.000 euros.</td></tr>
+                <tr><td>OK</td><td>3.300.000 euros.</td></tr>
+                <tr><td>PK/</td><td>3.300.000 euros.</td></tr>
+              </table>`,
+          d: `<table class="doc-table">
+                <tr><td>A</td><td>6.900.000 euros.</td></tr>
+                <tr><td>D</td><td>6.600.000 euros.</td></tr>
+                <tr><td>RC/</td><td>300.000 euros.</td></tr>
+                <tr><td>A/</td><td>300.000 euros.</td></tr>
+                <tr><td>OK/</td><td>3.300.000 euros.</td></tr>
+              </table>`
+        },
+        isHtmlOptions: true,
+        correct: "a",
+        explanation: "De acuerdo con el artículo 73 de la Ley 47/2003, General Presupuestaria (LGP), y la Orden de 1 de febrero de 1996 (Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado): 1) Al iniciar el expediente de gasto se expide documento RC por 6.900.000 €; 2) Con la aprobación del gasto se expide documento A por 6.900.000 €; 3) Al adjudicarse el contrato en junio por 6.600.000 € se expide documento D por 6.600.000 € y, por la baja de adjudicación de 300.000 €, se expiden documentos barrado/inverso A/ por 300.000 € y RC/ por 300.000 €; 4) Con la 1.ª certificación de obra en agosto se reconoce la obligación y se propone el pago mediante documento OK por 3.300.000 €; y 5) Con la 2.ª certificación en noviembre se reconoce la obligación restante dentro del ejercicio 2025 mediante otro documento OK por 3.300.000 € (quedando pendiente de pago material para 2026)."
+      },
+      {
+        number: 8,
+        question: "8. En caso de que haya de constituirse una garantía provisional, esta:",
+        options: {
+          a: "Será del 2% del presupuesto del contrato.",
+          b: "No podrá ser superior a un 3% del presupuesto base de licitación del contrato, IVA excluido.",
+          c: "Será del 5% del importe de licitación.",
+          d: "No podrá superar el 5% del importe de licitación."
+        },
+        correct: "b",
+        explanation: "Conforme al artículo 106.2 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público (LCSP), en los casos excepcionales en que el órgano de contratación haya acordado motivadamente la exigencia de garantía provisional, en los pliegos de cláusulas administrativas particulares se determinará su importe, que no podrá ser superior a un 3 por 100 del presupuesto base de licitación del contrato, excluido el Impuesto sobre el Valor Añadido (IVA)."
+      },
+      {
+        number: 9,
+        question: "9. ¿Quién será el órgano de contratación en la obra de construcción del edificio?:",
+        options: {
+          a: "El Consejo de Ministros, ya que el presupuesto de adjudicación excede 6.000.000 euros.",
+          b: "El Jefe del Departamento, sin requerir ningún tipo de autorización previa.",
+          c: "El Jefe del departamento, con autorización previa del Consejo de Ministros por superar el contrato un presupuesto de 6.000.000 euros.",
+          d: "El Consejo de Ministros, a propuesta del Ministro de Educación, Formación Profesional y Deportes, ya que el gasto tiene naturaleza de capital."
+        },
+        correct: "b",
+        explanation: "De conformidad con el artículo 323.1 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público (LCSP), los Ministros y los Secretarios de Estado son los órganos de contratación de la Administración General del Estado. Por su parte, el artículo 324.1.a) de la LCSP establece que los órganos de contratación necesitarán la autorización del Consejo de Ministros cuando el valor estimado del contrato sea igual o superior a doce millones de euros (12.000.000 €). Al ser el importe de 6.900.000 euros (inferior a 12 millones), es competente el Jefe del Departamento sin necesidad de autorización previa del Consejo de Ministros."
+      },
+      {
+        number: 10,
+        question: "10. Si el pago de la última certificación de obra se produce en el año 2026, ¿a qué ejercicio presupuestario habrá de imputarse?:",
+        options: {
+          a: "Al ejercicio corriente, ya que los pagos son imputados, como norma general, al ejercicio presupuestario en que se hacen efectivos.",
+          b: "A Presupuestos cerrados, pues es una obligación reconocida en un ejercicio presupuestario anterior a aquel en el que se produce el pago.",
+          c: "Al ejercicio presupuestario 2025, ya que ese crédito habrá sido traspasado a tal ejercicio mediante una incorporación de créditos.",
+          d: "Al ejercicio de 2025, pues todos los pagos, sin excepciones, son siempre imputados al ejercicio presupuestario en que existió el crédito inicial."
+        },
+        correct: "b",
+        explanation: "Según el artículo 34.1.b) de la Ley 47/2003, General Presupuestaria (LGP), y la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Orden de 1 de febrero de 1996), las obligaciones reconocidas y liquidadas (fase OK) durante el ejercicio 2025 que queden pendientes de pago a 31 de diciembre no consumen crédito del presupuesto corriente del ejercicio siguiente (2026), sino que su pago material se imputa contablemente a Presupuestos cerrados."
+      },
+      {
+        number: 11,
+        question: "11. ¿Qué órgano es competente para ordenar los pagos que se habrán realizado durante el ejercicio?:",
+        options: {
+          a: "El Ministro de Educación, Formación Profesional y Deportes, art. 69 de la LGP.",
+          b: "El Ministro de Hacienda, art. 68 de la LGP.",
+          c: "El Gobierno, art. 67 de la LGP.",
+          d: "El Director General del Tesoro y Política Financiera, art. 75 de la LGP."
+        },
+        correct: "d",
+        explanation: "El artículo 75.1 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), dispone expresamente que, bajo la superior autoridad del Ministro competente en materia de Tesoro, competen al Director General del Tesoro y Política Financiera las funciones de Ordenador General de pagos del Estado."
+      },
+      {
+        number: 12,
+        question: "12. ¿Qué órgano tiene competencia para realizar la intervención formal de la ordenación del pago?:",
+        options: {
+          a: "El Interventor de la Caja Pagadora.",
+          b: "El Interventor Delegado en el Ministerio de Educación, Formación Profesional y Deportes.",
+          c: "La Intervención General de la Administración del Estado, ya que el gasto supera 300.000 euros.",
+          d: "El Interventor Delegado en la Ordenación Central de Pagos."
+        },
+        correct: "d",
+        explanation: "De conformidad con el artículo 150.2.c) de la Ley 47/2003, General Presupuestaria (LGP), y los artículos 22 y siguientes del Real Decreto 2188/1995, de 28 de diciembre, por el que se desarrolla el régimen del control interno ejercido por la Intervención General de la Administración del Estado (IGAE), la intervención formal de la ordenación del pago corresponde al Interventor Delegado en la Dirección General del Tesoro y Política Financiera (Ordenación Central de Pagos), quien verifica la correcta expedición de las órdenes de pago contra el Tesoro Público."
+      },
+      {
+        number: 13,
+        question: "13. Cuando solo se utilice un criterio de adjudicación, este ha de estar relacionado con los costes, pudiendo ser:",
+        options: {
+          a: "Un criterio basado en la rentabilidad.",
+          b: "El precio.",
+          c: "El plazo de ejecución.",
+          d: "Son correctas a) y b)."
+        },
+        correct: "d",
+        explanation: "De acuerdo con el artículo 146.1 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público (LCSP), cuando solo se utilice un criterio de adjudicación, este deberá estar relacionado con los costes, pudiendo ser el precio o un criterio basado en la rentabilidad, como el coste del ciclo de vida calculado con arreglo al artículo 148 de dicha Ley. Por tanto, son correctas tanto la opción a) como la b)."
+      },
+      {
+        number: 14,
+        question: "14. ¿Cómo se formaliza el contrato de obras?:",
+        options: {
+          a: "En documento administrativo.",
+          b: "En escritura pública.",
+          c: "Se formalizará en documento administrativo, o escritura pública si lo solicita el contratista.",
+          d: "No es posible la opción de formalización en escritura pública."
+        },
+        correct: "c",
+        explanation: "El artículo 153.1 de la Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público (LCSP), establece que los contratos que celebren las Administraciones Públicas deberán formalizarse en documento administrativo que se ajuste con exactitud a las condiciones de la licitación, constituyendo dicho documento título suficiente para acceder a cualquier registro público. No obstante, el contratista podrá solicitar que el contrato se eleve a escritura pública, corriendo de su cargo los correspondientes gastos."
+      },
+      {
+        number: 15,
+        question: "15. ¿Qué modificación presupuestaria sería necesario tramitar para reflejar los 30.000 euros en el presupuesto del Departamento?:",
+        options: {
+          a: "Incorporación de créditos.",
+          b: "Generación de crédito.",
+          c: "Ampliación de crédito.",
+          d: "Transferencia de crédito."
+        },
+        correct: "b",
+        explanation: "Conforme al artículo 53.1 y 53.2.a) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), las generaciones de crédito son modificaciones que incrementan los créditos como consecuencia de la realización de determinados ingresos no previstos o superiores a los contemplados en el presupuesto inicial, entre los que se incluyen expresamente las aportaciones de personas naturales o jurídicas al Estado para financiar conjuntamente gastos que por su naturaleza estén comprendidos en los fines u objetivos asignados a los mismos (como la donación de 30.000 euros de un particular)."
+      },
+      {
+        number: 16,
+        question: "16. ¿Qué órgano es competente para autorizar la modificación presupuestaria de la pregunta anterior?:",
+        options: {
+          a: "El Ministro de Hacienda.",
+          b: "El Ministro de Educación, Formación Profesional y Deportes.",
+          c: "El Consejo de Ministros.",
+          d: "Las Cortes Generales."
+        },
+        correct: "b",
+        explanation: "Según dispone el artículo 63.1.b) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), los titulares de los distintos ministerios (en este supuesto, el Ministro de Educación, Formación Profesional y Deportes) son competentes para autorizar, previo informe favorable de la Intervención Delegada competente en el ministerio, las generaciones de crédito previstas en los párrafos a), b), c) y f) del apartado 2 del artículo 53 de la LGP."
+      },
+      {
+        number: 17,
+        question: "17. ¿A qué capítulo del presupuesto se tendría que imputar la compra del mobiliario?:",
+        options: {
+          a: "Capítulo 1.",
+          b: "Capítulo II.",
+          c: "Capítulo III.",
+          d: "Capítulo VI."
+        },
+        correct: "d",
+        explanation: "Conforme al artículo 40.3 de la Ley 47/2003, General Presupuestaria (LGP), y la Resolución de 20 de enero de 2014 de la Dirección General de Presupuestos (clasificación económica del presupuesto de gastos), la adquisición de mobiliario y enseres constituye un bien inventariable de capital que incrementa el inmovilizado material de la Administración, por lo que debe imputarse al Capítulo VI («Inversiones reales»)."
+      },
+      {
+        number: 18,
+        question: "18. ¿Qué modificación presupuestaria habría de solicitarse para traspasar el crédito de adquisición de mobiliario al ejercicio siguiente?:",
+        options: {
+          a: "Transferencia de crédito.",
+          b: "Suplemento de crédito.",
+          c: "Crédito extraordinario.",
+          d: "Incorporación de créditos."
+        },
+        correct: "d",
+        explanation: "De conformidad con el artículo 58.b) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), como excepción al principio de anualidad y anulación de remanentes del artículo 49 LGP, se podrán incorporar a los correspondientes créditos de un ejercicio los remanentes de crédito del ejercicio anterior procedentes de las generaciones de crédito a que se refiere el apartado 2 del artículo 53, en sus párrafos a) y e). Al tratarse de un crédito generado por donación de un particular (art. 53.2.a LGP) no ejecutado al cierre del ejercicio, procede tramitar una incorporación de créditos."
+      },
+      {
+        number: 19,
+        question: "19. De ser factible la modificación de la pregunta anterior, esta sería autorizada, según la Ley General Presupuestaria, por:",
+        options: {
+          a: "El Consejo de Ministros.",
+          b: "El Ministro de Hacienda.",
+          c: "El Jefe del departamento.",
+          d: "El Director General de Presupuestos."
+        },
+        correct: "b",
+        explanation: "El artículo 62.1.b) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), atribuye expresamente al Ministro de Hacienda la competencia para autorizar las incorporaciones de crédito enumeradas en el artículo 58 de dicha Ley en el ámbito de la Administración General del Estado."
+      },
+      {
+        number: 20,
+        question: "20. ¿Qué órgano autoriza los documentos que contabilizan modificaciones de crédito?:",
+        options: {
+          a: "El Director General de Presupuestos.",
+          b: "El Director General del Tesoro y Política Financiera.",
+          c: "El Jefe de la Oficina de Contabilidad.",
+          d: "El Jefe de la Oficina Presupuestaria."
+        },
+        correct: "a",
+        explanation: "De conformidad con la Regla 78 de la Orden del Ministerio de Economía y Hacienda de 1 de febrero de 1996, por la que se aprueba la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado, la autorización y expedición de los documentos contables MC que instrumentan y contabilizan las modificaciones de crédito en el Presupuesto del Estado corresponde al Director General de Presupuestos."
+      }
+    ];
+
+    const quizForm = document.getElementById("quizForm");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const gradeBtn = document.getElementById("gradeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const resultsPanel = document.getElementById("resultsPanel");
+    const toggleCaseBtn = document.getElementById("toggleCaseBtn");
+    const caseBody = document.getElementById("caseBody");
+
+    let isGraded = false;
+
+    // Toggle Supuesto Statement
+    toggleCaseBtn.addEventListener("click", () => {
+      const collapsed = caseBody.classList.toggle("collapsed");
+      toggleCaseBtn.textContent = collapsed ? "Mostrar enunciado" : "Ocultar enunciado";
+    });
+
+    // Render Quiz Questions
+    function renderQuiz() {
+      quizForm.innerHTML = "";
+      quizData.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `card-q${item.number}`;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+        header.innerHTML = `
+          <span class="q-number">Pregunta ${item.number} de ${quizData.length}</span>
+          <span class="q-status-badge" id="badge-q${item.number}"></span>
+        `;
+
+        const title = document.createElement("h2");
+        title.className = "question-text";
+        title.textContent = item.question;
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options-list";
+
+        ["a", "b", "c", "d"].forEach((letter) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          label.id = `label-q${item.number}-${letter}`;
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = `q${item.number}`;
+          input.value = letter;
+
+          input.addEventListener("change", () => {
+            if (isGraded) return;
+            ["a", "b", "c", "d"].forEach((l) => {
+              document.getElementById(`label-q${item.number}-${l}`).classList.remove("selected");
+            });
+            label.classList.add("selected");
+            updateProgress();
+          });
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = `${letter})`;
+
+          const contentSpan = document.createElement("span");
+          contentSpan.className = "option-content";
+          if (item.isHtmlOptions) {
+            contentSpan.innerHTML = item.options[letter];
+          } else {
+            contentSpan.textContent = item.options[letter];
+          }
+
+          label.appendChild(input);
+          label.appendChild(letterSpan);
+          label.appendChild(contentSpan);
+          optionsDiv.appendChild(label);
+        });
+
+        const explanationDiv = document.createElement("div");
+        explanationDiv.className = "explanation-box";
+        explanationDiv.id = `exp-q${item.number}`;
+        explanationDiv.innerHTML = `
+          <div class="explanation-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Fundamentación Jurídica (AGE)
+          </div>
+          <div>${item.explanation}</div>
+        `;
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsDiv);
+        card.appendChild(explanationDiv);
+        quizForm.appendChild(card);
+      });
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      quizData.forEach((item) => {
+        const checked = quizForm.querySelector(`input[name="q${item.number}"]:checked`);
+        if (checked) answered++;
+      });
+      const pct = Math.round((answered / quizData.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressText.textContent = `${answered} / ${quizData.length} respondidas`;
+    }
+
+    // Grade Test
+    gradeBtn.addEventListener("click", () => {
+      if (isGraded) {
+        resultsPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      isGraded = true;
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let blankCount = 0;
+
+      quizData.forEach((item) => {
+        const card = document.getElementById(`card-q${item.number}`);
+        const badge = document.getElementById(`badge-q${item.number}`);
+        const expBox = document.getElementById(`exp-q${item.number}`);
+        const selectedInput = quizForm.querySelector(`input[name="q${item.number}"]:checked`);
+        const userChoice = selectedInput ? selectedInput.value : null;
+
+        // Lock all inputs
+        ["a", "b", "c", "d"].forEach((l) => {
+          const lbl = document.getElementById(`label-q${item.number}-${l}`);
+          const inp = lbl.querySelector("input");
+          lbl.classList.add("locked");
+          inp.disabled = true;
+        });
+
+        const correctLabel = document.getElementById(`label-q${item.number}-${item.correct}`);
+
+        if (userChoice === item.correct) {
+          correctCount++;
+          card.classList.add("card-correct");
+          badge.className = "q-status-badge status-correct";
+          badge.textContent = "✓ Correcta";
+
+          correctLabel.classList.add("option-correct");
+          const tag = document.createElement("span");
+          tag.className = "option-tag tag-correct";
+          tag.textContent = "Correcta";
+          correctLabel.appendChild(tag);
+        } else if (userChoice !== null) {
+          incorrectCount++;
+          card.classList.add("card-incorrect");
+          badge.className = "q-status-badge status-incorrect";
+          badge.textContent = "✕ Incorrecta";
+
+          const wrongLabel = document.getElementById(`label-q${item.number}-${userChoice}`);
+          wrongLabel.classList.add("option-incorrect");
+          const wrongTag = document.createElement("span");
+          wrongTag.className = "option-tag tag-incorrect";
+          wrongTag.textContent = "Tu respuesta";
+          wrongLabel.appendChild(wrongTag);
+
+          correctLabel.classList.add("option-solution");
+          const solTag = document.createElement("span");
+          solTag.className = "option-tag tag-solution";
+          solTag.textContent = "Válida";
+          correctLabel.appendChild(solTag);
+        } else {
+          blankCount++;
+          card.classList.add("card-blank");
+          badge.className = "q-status-badge status-blank";
+          badge.textContent = "• En blanco";
+
+          correctLabel.classList.add("option-solution");
+          const solTag = document.createElement("span");
+          solTag.className = "option-tag tag-solution";
+          solTag.textContent = "Válida";
+          correctLabel.appendChild(solTag);
+        }
+
+        // Show legal explanation
+        expBox.classList.add("visible");
+      });
+
+      // Update Summary Panel
+      document.getElementById("totalCorrect").textContent = correctCount;
+      document.getElementById("totalIncorrect").textContent = incorrectCount;
+      document.getElementById("totalBlank").textContent = blankCount;
+
+      const netScore = Math.max(0, correctCount - incorrectCount / 3).toFixed(2);
+      const accuracy = Math.round((correctCount / quizData.length) * 100);
+      document.getElementById("scoreNote").innerHTML = `
+        Porcentaje de acierto: <strong>${accuracy}%</strong> &nbsp;|&nbsp;
+        Puntuación neta orientativa (fórmula AGE <em>A - E/3</em>): <strong>${netScore} / ${quizData.length}</strong>
+      `;
+
+      resultsPanel.classList.add("visible");
+      resultsPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    // Reset Test
+    resetBtn.addEventListener("click", () => {
+      isGraded = false;
+
+      quizData.forEach((item) => {
+        const card = document.getElementById(`card-q${item.number}`);
+        const badge = document.getElementById(`badge-q${item.number}`);
+        const expBox = document.getElementById(`exp-q${item.number}`);
+
+        card.classList.remove("card-correct", "card-incorrect", "card-blank");
+        badge.className = "q-status-badge";
+        badge.textContent = "";
+        expBox.classList.remove("visible");
+
+        ["a", "b", "c", "d"].forEach((l) => {
+          const lbl = document.getElementById(`label-q${item.number}-${l}`);
+          const inp = lbl.querySelector("input");
+          inp.checked = false;
+          inp.disabled = false;
+          lbl.classList.remove(
+            "selected",
+            "locked",
+            "option-correct",
+            "option-incorrect",
+            "option-solution"
+          );
+          const existingTag = lbl.querySelector(".option-tag");
+          if (existingTag) {
+            existingTag.remove();
+          }
+        });
+      });
+
+      resultsPanel.classList.remove("visible");
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Initialize
+    renderQuiz();
+  </script>
+</body>
+</html>

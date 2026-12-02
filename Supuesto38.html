@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Interactivo AGE (C1) - Supuesto Práctico nº 38</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
+
+      /* Colores de corrección solicitados */
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --incorrect-bg: #fee2e2;
+      --incorrect-border: #dc2626;
+      --incorrect-text: #7f1d1d;
+
+      --solution-bg: #dbeafe;
+      --solution-border: #2563eb;
+      --solution-text: #1e3a8a;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 110px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior sticky de progreso */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .progress-wrapper {
+      flex: 1;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 68px;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Cabecera del Supuesto */
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* Tarjeta de Enunciado / Datos del Supuesto */
+    .statement-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .statement-header {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    .statement-header:hover {
+      background: #f1f5f9;
+    }
+
+    .statement-toggle-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .statement-body {
+      padding: 22px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .statement-body.collapsed {
+      display: none;
+    }
+
+    .statement-body p {
+      margin-bottom: 14px;
+    }
+
+    .budget-table-wrapper {
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table.budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.budget-table th {
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.budget-table th:last-child,
+    table.budget-table td:last-child {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      width: 140px;
+    }
+
+    table.budget-table td {
+      padding: 9px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    table.budget-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.budget-table tr:nth-child(even) {
+      background: #fafbfc;
+    }
+
+    .organism-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 12px;
+    }
+
+    .organism-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Panel de Resultados */
+    .results-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .results-panel.visible {
+      display: block;
+    }
+
+    .results-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .results-header h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .score-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-box.hits {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .stat-box.errors {
+      background: var(--incorrect-bg);
+      border-color: var(--incorrect-border);
+      color: var(--incorrect-text);
+    }
+
+    .stat-box.blank {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #334155;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Tarjetas de Preguntas */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .question-badge {
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-top: 2px;
+    }
+
+    .question-card.answered .question-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .question-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .option-label:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-text {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .status-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* Estados tras corregir */
+    .option-label.state-correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+    }
+
+    .option-label.state-correct .option-text {
+      color: var(--correct-text);
+      font-weight: 700;
+    }
+
+    .option-label.state-correct .status-tag {
+      background: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-label.state-incorrect {
+      background-color: var(--incorrect-bg) !important;
+      border-color: var(--incorrect-border) !important;
+      color: var(--incorrect-text) !important;
+    }
+
+    .option-label.state-incorrect .option-text {
+      color: var(--incorrect-text);
+      font-weight: 700;
+    }
+
+    .option-label.state-incorrect .status-tag {
+      background: var(--incorrect-border);
+      color: #ffffff;
+    }
+
+    .option-label.state-solution {
+      background-color: var(--solution-bg) !important;
+      border-color: var(--solution-border) !important;
+      color: var(--solution-text) !important;
+    }
+
+    .option-label.state-solution .option-text {
+      color: var(--solution-text);
+      font-weight: 700;
+    }
+
+    .option-label.state-solution .status-tag {
+      background: var(--solution-border);
+      color: #ffffff;
+    }
+
+    /* Bloque de explicación motivada */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px 18px;
+      background: #f8fafc;
+      border-left: 4px solid #0f172a;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.91rem;
+      color: #1e293b;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-title {
+      display: block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+
+    /* Barra flotante inferior de acciones */
+    .floating-actions {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      width: max-content;
+      max-width: calc(100vw - 24px);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 22px 18px;
+      }
+
+      .hero-card h1 {
+        font-size: 1.35rem;
+      }
+
+      .question-card {
+        padding: 18px 16px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .top-title {
+        font-size: 0.85rem;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progreso superior -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-title">AGE C1 · Supuesto nº 38</div>
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-text" id="progressText">0 / 20</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Cabecera principal -->
+    <section class="hero-card">
+      <span class="badge">Gestión Financiera · Oposiciones AGE (C1)</span>
+      <h1>Supuesto práctico nº 38</h1>
+      <p>Test autoevaluable interactivo con corrección oficial y fundamentación normativa.</p>
+    </section>
+
+    <!-- Enunciado completo del supuesto práctico -->
+    <section class="statement-card">
+      <button type="button" class="statement-header" id="toggleStatementBtn" aria-expanded="true">
+        <span>Enunciado y datos presupuestarios del Supuesto nº 38</span>
+        <span class="statement-toggle-tag" id="toggleStatementLabel">Ocultar enunciado</span>
+      </button>
+      <div class="statement-body" id="statementBody">
+        <p>Un Ministerio, en este ejercicio presupuestario, presenta, en millones de euros, las siguientes cantidades dentro de su estructura de ingresos y de gastos:</p>
+
+        <div class="budget-table-wrapper">
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>Concepto presupuestario</th>
+                <th>Millones de €</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Gastos de personal</td><td>60</td></tr>
+              <tr><td>Gastos Financieros</td><td>132</td></tr>
+              <tr><td>Impuestos Directos y Cotizaciones Sociales</td><td>54</td></tr>
+              <tr><td>Gastos corrientes en b. y s.</td><td>36</td></tr>
+              <tr><td>Impuestos Indirectos</td><td>31</td></tr>
+              <tr><td>Transferencias corrientes (gastos)</td><td>6</td></tr>
+              <tr><td>Transferencias de capital (ingresos)</td><td>4</td></tr>
+              <tr><td>Tasas, precios p. y otros ingresos</td><td>15</td></tr>
+              <tr><td>Transferencias de capital (gastos)</td><td>9</td></tr>
+              <tr><td>Activos financieros (gastos)</td><td>18</td></tr>
+              <tr><td>Pasivos Financieros (ingresos)</td><td>42</td></tr>
+              <tr><td>Pasivos Financieros (gastos)</td><td>24</td></tr>
+              <tr><td>Activos Financieros (ingresos)</td><td>4</td></tr>
+              <tr><td>Transferencias corrientes (ingresos)</td><td>1</td></tr>
+              <tr><td>Inversiones reales</td><td>7</td></tr>
+              <tr><td>Ingresos Patrimoniales</td><td>5</td></tr>
+              <tr><td>Enajenación de Inversiones Reales</td><td>2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="organism-box">
+          <p>Un determinado Organismo Autónomo adscrito a este Ministerio, presenta, entre otras, dos aplicaciones presupuestarias para la concesión de subvenciones.</p>
+          <p>Las subvenciones irán destinadas a empresas privadas y a Instituciones sin fines de lucro.</p>
+          <p>La aplicación presupuestaria destinada a empresas privadas tiene un crédito asignado de 21 millones de euros, situado en el programa 302A.</p>
+          <p>La aplicación destinada a Instituciones sin fines de lucro, en cambio, tiene un crédito inicial de 4 millones de euros, asignado al programa 302G.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel resumen de resultados (oculto hasta corregir) -->
+    <section class="results-panel" id="resultsPanel" aria-live="polite">
+      <div class="results-header">
+        <h2>Resultado de la evaluación</h2>
+        <span class="score-pill" id="scorePercentage">0% de acierto</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box hits">
+          <span class="stat-number" id="totalHits">0</span>
+          <span class="stat-label">Aciertos totales</span>
+        </div>
+        <div class="stat-box errors">
+          <span class="stat-number" id="totalErrors">0</span>
+          <span class="stat-label">Errores totales</span>
+        </div>
+        <div class="stat-box blank">
+          <span class="stat-number" id="totalBlank">0</span>
+          <span class="stat-label">Preguntas en blanco</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenedor dinámico de preguntas -->
+    <form id="quizForm" onsubmit="return false;">
+      <div class="questions-list" id="questionsContainer"></div>
+    </form>
+  </main>
+
+  <!-- Botones flotantes de acción -->
+  <div class="floating-actions">
+    <button type="button" class="btn btn-primary" id="gradeBtn">Corregir Test</button>
+    <button type="button" class="btn btn-secondary" id="resetBtn">Reiniciar Test</button>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        number: 1,
+        question: "1. El total de operaciones corrientes del estado de gastos es:",
+        options: {
+          a: "a) 4.",
+          b: "b) 107.",
+          c: "c) 234.",
+          d: "d) 58."
+        },
+        correct: "c",
+        explanation: "De conformidad con el artículo 40.1.b) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), en la clasificación económica de los créditos para gastos se separan las operaciones corrientes, las de capital y las financieras. Las operaciones corrientes del estado de gastos comprenden los Capítulos 1 a 4: Capítulo 1 (Gastos de personal: 60) + Capítulo 2 (Gastos corrientes en bienes y servicios: 36) + Capítulo 3 (Gastos financieros: 132) + Capítulo 4 (Transferencias corrientes: 6) = 234 millones de euros."
+      },
+      {
+        number: 2,
+        question: "2. Indique el importe de las operaciones de capital de ingresos:",
+        options: {
+          a: "a) 52.",
+          b: "b) 6.",
+          c: "c) 42.",
+          d: "d) 58."
+        },
+        correct: "b",
+        explanation: "Según el artículo 41.b) de la Ley 47/2003, General Presupuestaria (LGP), en los estados de ingresos se distinguen las operaciones corrientes, las de capital y las financieras. Las operaciones de capital de ingresos comprenden los Capítulos 6 y 7: Capítulo 6 (Enajenación de inversiones reales: 2) + Capítulo 7 (Transferencias de capital: 4) = 6 millones de euros."
+      },
+      {
+        number: 3,
+        question: "3. ¿A cuánto ascenderá el total de operaciones de capital de gastos?:",
+        options: {
+          a: "a) 52.",
+          b: "b) 58.",
+          c: "c) 16.",
+          d: "d) 42."
+        },
+        correct: "c",
+        explanation: "Conforme al artículo 40.1.b) de la Ley 47/2003, General Presupuestaria (LGP), las operaciones de capital del estado de gastos engloban los Capítulos 6 y 7: Capítulo 6 (Inversiones reales: 7) + Capítulo 7 (Transferencias de capital: 9) = 16 millones de euros."
+      },
+      {
+        number: 4,
+        question: "4. El total de operaciones financieras del estado de ingresos es de:",
+        options: {
+          a: "a) 132.",
+          b: "b) 42.",
+          c: "c) 46.",
+          d: "d) 48."
+        },
+        correct: "c",
+        explanation: "De acuerdo con el artículo 41.b) de la Ley 47/2003, General Presupuestaria (LGP), las operaciones financieras del estado de ingresos integran los Capítulos 8 y 9: Capítulo 8 (Activos financieros: 4) + Capítulo 9 (Pasivos financieros: 42) = 46 millones de euros."
+      },
+      {
+        number: 5,
+        question: "5. Las operaciones corrientes de ingresos suman:",
+        options: {
+          a: "a) 106.",
+          b: "b) 234.",
+          c: "c) 292.",
+          d: "d) 46."
+        },
+        correct: "a",
+        explanation: "Conforme al artículo 41.b) de la Ley 47/2003, General Presupuestaria (LGP), las operaciones corrientes del estado de ingresos comprenden los Capítulos 1 a 5: Capítulo 1 (Impuestos directos y cotizaciones sociales: 54) + Capítulo 2 (Impuestos indirectos: 31) + Capítulo 3 (Tasas, precios públicos y otros ingresos: 15) + Capítulo 4 (Transferencias corrientes: 1) + Capítulo 5 (Ingresos patrimoniales: 5) = 106 millones de euros."
+      },
+      {
+        number: 6,
+        question: "6. El importe de las operaciones financieras del ejercicio de gastos suman:",
+        options: {
+          a: "a) 46.",
+          b: "b) 42.",
+          c: "c) 39.",
+          d: "d) 40."
+        },
+        correct: "b",
+        explanation: "De acuerdo con el artículo 40.1.b) de la Ley 47/2003, General Presupuestaria (LGP), las operaciones financieras del estado de gastos abarcan los Capítulos 8 y 9: Capítulo 8 (Activos financieros: 18) + Capítulo 9 (Pasivos financieros: 24) = 42 millones de euros."
+      },
+      {
+        number: 7,
+        question: "7. ¿Qué órgano es el encargado de formar la Cuenta General del Estado?:",
+        options: {
+          a: "a) El Tribunal de Cuentas.",
+          b: "b) El Intervención General de la Administración del Estado.",
+          c: "c) Las Cortes Generales.",
+          d: "d) La Dirección General de Presupuestos."
+        },
+        correct: "b",
+        explanation: "Según establecen los artículos 125.1.c) y 131.1 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), la Intervención General de la Administración del Estado (IGAE) es el centro directivo y gestor de la contabilidad pública al que compete formar la Cuenta General del Estado y elevarla al Gobierno para su remisión al Tribunal de Cuentas."
+      },
+      {
+        number: 8,
+        question: "8. Las cuentas del Estado se rinden por conducto de:",
+        options: {
+          a: "a) La Intervención General de la Administración del Estado.",
+          b: "b) La Dirección General del Tesoro y Política Financiera.",
+          c: "c) La Dirección General de Presupuestos.",
+          d: "d) La Dirección General de Planificación Financiera."
+        },
+        correct: "a",
+        explanation: "De conformidad con el artículo 138.1 de la Ley 47/2003, General Presupuestaria (LGP), los cuentadantes titulares de las entidades y órganos sujetos a la obligación de rendir cuentas deberán rendirlas al Tribunal de Cuentas por conducto de la Intervención General de la Administración del Estado (IGAE)."
+      },
+      {
+        number: 9,
+        question: "9. Forman parte de las operaciones corrientes del Presupuesto:",
+        options: {
+          a: "a) Inversiones reales.",
+          b: "b) Gastos financieros.",
+          c: "c) Activos financieros.",
+          d: "d) Pasivos financieros."
+        },
+        correct: "b",
+        explanation: "Según el artículo 40.1.b) de la Ley 47/2003, General Presupuestaria (LGP), dentro del estado de gastos se incluyen entre las operaciones corrientes los gastos de personal (Capítulo 1), los gastos corrientes en bienes y servicios (Capítulo 2), los gastos financieros (Capítulo 3) y las transferencias corrientes (Capítulo 4). Las inversiones reales son operaciones de capital (Capítulo 6), y los activos y pasivos financieros son operaciones financieras (Capítulos 8 y 9)."
+      },
+      {
+        number: 10,
+        question: "10. ¿Qué órgano es el encargado de fiscalizar la Cuenta General del Estado?:",
+        options: {
+          a: "a) El Tribunal de Cuentas.",
+          b: "b) Las Cortes Generales.",
+          c: "c) La Intervención General de la Administración del Estado.",
+          d: "d) La Dirección General de Presupuestos."
+        },
+        correct: "a",
+        explanation: "Conforme al artículo 136 de la Constitución Española y al artículo 132 de la Ley 47/2003, General Presupuestaria (LGP), el Tribunal de Cuentas, por delegación de las Cortes Generales, procede al examen y comprobación de la Cuenta General del Estado dentro del plazo de seis meses a partir de la fecha en que la haya recibido, elevando la oportuna declaración definitiva a las Cortes Generales."
+      },
+      {
+        number: 11,
+        question: "11. Las transferencias se caracterizan por:",
+        options: {
+          a: "a) No exigir contraprestación por parte del órgano perceptor.",
+          b: "b) Su devolución en un período superior a 1 año.",
+          c: "c) Su devolución en un período inferior a 1 año.",
+          d: "d) Exigir contraprestación por parte del órgano receptor."
+        },
+        correct: "a",
+        explanation: "De acuerdo con la clasificación económica de los Presupuestos Generales del Estado (artículos 40 y 41 de la Ley 47/2003, LGP, y la Orden ministerial por la que se dictan las normas para la elaboración de los PGE), las transferencias (Capítulos 4 y 7) son entregas dinerarias o desplazamientos patrimoniales efectuados sin contraprestación directa por parte de los agentes perceptores y sin obligación de reembolso."
+      },
+      {
+        number: 12,
+        question: "12. ¿Cómo diferenciamos entre transferencias corrientes y transferencias de capital?:",
+        options: {
+          a: "a) Dependiendo del órgano que concede la transferencia.",
+          b: "b) Por la aplicación a dar por parte del órgano perceptor.",
+          c: "c) Las transferencias corrientes se devuelven, las de capital no.",
+          d: "d) Dependiendo del órgano beneficiario de la transferencia."
+        },
+        correct: "b",
+        explanation: "Según la estructura económica regulada en los artículos 40 y 41 de la Ley 47/2003, General Presupuestaria (LGP), y las órdenes de elaboración de los PGE, la diferenciación entre transferencias corrientes (Capítulo 4) y transferencias de capital (Capítulo 7) radica en el destino o aplicación que el perceptor vaya a dar a los fondos recibidos: financiación de operaciones corrientes frente a financiación de operaciones de capital o inversiones."
+      },
+      {
+        number: 13,
+        question: "13. Las subvenciones enumeradas en el enunciado se reflejarán económicamente en:",
+        options: {
+          a: "a) Capítulo II.",
+          b: "b) Capítulos IV o VII.",
+          c: "c) Capítulo III.",
+          d: "d) Capítulos IV o II."
+        },
+        correct: "b",
+        explanation: "Conforme al artículo 40.1.b) de la Ley 47/2003, General Presupuestaria (LGP), y la Orden de estructura presupuestaria de los PGE, las entregas dinerarias sin contraprestación (subvenciones a empresas privadas e instituciones sin fines de lucro) se imputan económicamente al Capítulo 4 (Transferencias corrientes) cuando financian gastos corrientes, o al Capítulo 7 (Transferencias de capital) cuando financian gastos de capital o inversiones."
+      },
+      {
+        number: 14,
+        question: "14. ¿Qué órgano será competente para conceder estas subvenciones, como norma general?:",
+        options: {
+          a: "a) El Consejo de Ministros.",
+          b: "b) El Jefe del departamento ministerial al que esté adscrito el Organismo Autónomo.",
+          c: "c) El Ministro de Hacienda.",
+          d: "d) El Presidente o Director del Organismo Autónomo."
+        },
+        correct: "d",
+        explanation: "Según el artículo 10.1 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS), los Ministros y los Secretarios de Estado en la Administración General del Estado y los Presidentes o Directores de los organismos y las entidades públicas vinculados o dependientes de la Administración General del Estado son los órganos competentes para conceder subvenciones, en sus respectivos ámbitos, previa consignación presupuestaria."
+      },
+      {
+        number: 15,
+        question: "15. ¿Qué artículo de la clasificación económica estará afectado si las subvenciones a empresas privadas lo son para adquisición de activo fijo?:",
+        options: {
+          a: "a) 75.",
+          b: "b) 48.",
+          c: "c) 78.",
+          d: "d) 77."
+        },
+        correct: "d",
+        explanation: "Al destinarse a la adquisición de activo fijo (inversión), se trata de una transferencia de capital imputable al Capítulo 7. De acuerdo con los códigos de clasificación económica del presupuesto de gastos aprobados por la Orden ministerial por la que se dictan las normas para la elaboración de los Presupuestos Generales del Estado (artículo 40 LGP), el artículo 77 corresponde a transferencias de capital «A empresas privadas»."
+      },
+      {
+        number: 16,
+        question: "16. Indique el artículo afectado en la subvención a Instituciones sin fines de lucro, sabiendo que han de destinarse a gastos corrientes:",
+        options: {
+          a: "a) 45.",
+          b: "b) 46.",
+          c: "c) 77.",
+          d: "d) 48."
+        },
+        correct: "d",
+        explanation: "Al destinarse a gastos corrientes, la subvención se encuadra en el Capítulo 4 (Transferencias corrientes). Conforme a la clasificación económica del presupuesto de gastos establecida en la Orden ministerial de elaboración de los Presupuestos Generales del Estado (artículo 40 LGP), el artículo 48 corresponde a transferencias corrientes «A familias e instituciones sin fines de lucro»."
+      },
+      {
+        number: 17,
+        question: "17. ¿Qué órgano será competente para conceder una subvención de importe superior a 1 millón de euros a una Institución sin fin de lucro?:",
+        options: {
+          a: "a) El Presidente o Director del Organismo Autónomo.",
+          b: "b) El Consejo de Ministros.",
+          c: "c) El Jefe del Departamento ministerial al que está adscrito el Organismo.",
+          d: "d) El Presidente o Director del Organismo, con autorización previa del Jefe del departamento al que está adscrito."
+        },
+        correct: "a",
+        explanation: "De conformidad con el artículo 10.1 y 10.2 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS), la competencia ordinaria para conceder subvenciones en los Organismos Autónomos corresponde a su Presidente o Director, requiriéndose autorización previa del Consejo de Ministros únicamente cuando la cuantía de la subvención sea superior a 12 millones de euros (el crédito asignado al programa 302G es de 4 millones de euros)."
+      },
+      {
+        number: 18,
+        question: "18. ¿Qué órgano será competente para conceder subvenciones a una empresa privada por importe de 13 millones de euros?:",
+        options: {
+          a: "a) El Ministro de Hacienda.",
+          b: "b) El Jefe del departamento ministerial al que se encuentre adscrito el Organismo.",
+          c: "c) El Presidente o Director del Organismo Autónomo, con autorización previa del Consejo de Ministros.",
+          d: "d) El Consejo de Ministros."
+        },
+        correct: "c",
+        explanation: "Según el artículo 10.2 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS), la concesión de subvenciones de cuantía superior a 12 millones de euros requerirá la previa autorización del Consejo de Ministros (o, si así lo establece la normativa reguladora de la subvención, de la Comisión Delegada del Gobierno para Asuntos Económicos), si bien dicha autorización no implica la aprobación del gasto ni altera la competencia concedente del Presidente o Director del Organismo Autónomo (artículo 10.1 LGS)."
+      },
+      {
+        number: 19,
+        question: "19. Si una vez concedida la subvención enumerada en la pregunta anterior, la empresa privada comete una infracción administrativa, ¿qué órgano será competente para imponer la sanción pecuniaria?:",
+        options: {
+          a: "a) El Consejo de Ministros.",
+          b: "b) El Ministro de Hacienda.",
+          c: "c) El Presidente o Director del Organismo Autónomo, con autorización previa del Consejo de Ministros.",
+          d: "d) El Jefe del Departamento Ministerial al que se encuentre adscrito el Organismo Autónomo."
+        },
+        correct: "d",
+        explanation: "Conforme al artículo 66.1 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS), en el ámbito de la Administración General del Estado la potestad sancionadora será ejercida por los Ministros titulares de los departamentos que hubieran concedido las subvenciones o a los que estuvieran adscritos los organismos y entidades concedentes."
+      },
+      {
+        number: 20,
+        question: "20. En la relación alfanumérica 302A, ¿qué denominación tienen los dígitos 302?:",
+        options: {
+          a: "a) Programa.",
+          b: "b) Área de gasto.",
+          c: "c) Política de gasto.",
+          d: "d) Grupo de programa."
+        },
+        correct: "d",
+        explanation: "De acuerdo con el artículo 40.1.a) de la Ley 47/2003, General Presupuestaria (LGP), y la Orden ministerial por la que se dictan las normas para la elaboración de los Presupuestos Generales del Estado, en la estructura funcional o por programas (código alfanumérico de 4 caracteres, como 302A), el primer dígito (3) identifica el Área de gasto, los dos primeros (30) la Política de gasto, los tres primeros (302) el Grupo de programa, y el código completo de cuatro caracteres (302A) identifica el Programa."
+      }
+    ];
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const resultsPanel = document.getElementById("resultsPanel");
+    const totalHitsEl = document.getElementById("totalHits");
+    const totalErrorsEl = document.getElementById("totalErrors");
+    const totalBlankEl = document.getElementById("totalBlank");
+    const scorePercentageEl = document.getElementById("scorePercentage");
+    const gradeBtn = document.getElementById("gradeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const toggleStatementBtn = document.getElementById("toggleStatementBtn");
+    const toggleStatementLabel = document.getElementById("toggleStatementLabel");
+    const statementBody = document.getElementById("statementBody");
+
+    let isGraded = false;
+
+    // Renderizado inicial de preguntas
+    function renderQuiz() {
+      questionsContainer.innerHTML = "";
+
+      quizData.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${index}`;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+
+        const badge = document.createElement("span");
+        badge.className = "question-badge";
+        badge.textContent = `#${item.number}`;
+
+        const title = document.createElement("h3");
+        title.className = "question-title";
+        title.textContent = item.question;
+
+        header.appendChild(badge);
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const optionsGroup = document.createElement("div");
+        optionsGroup.className = "options-group";
+
+        ["a", "b", "c", "d"].forEach((key) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          label.id = `opt-label-${index}-${key}`;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `question_${index}`;
+          radio.value = key;
+
+          radio.addEventListener("change", () => {
+            if (isGraded) return;
+            updateSelectionVisuals(index, key);
+            updateProgress();
+          });
+
+          const spanText = document.createElement("span");
+          spanText.className = "option-text";
+          spanText.textContent = item.options[key];
+
+          label.appendChild(radio);
+          label.appendChild(spanText);
+          optionsGroup.appendChild(label);
+        });
+
+        card.appendChild(optionsGroup);
+
+        // Bloque de explicación (oculto hasta corregir)
+        const explanationDiv = document.createElement("div");
+        explanationDiv.className = "explanation-box";
+        explanationDiv.id = `explanation-${index}`;
+
+        const explanationTitle = document.createElement("span");
+        explanationTitle.className = "explanation-title";
+        explanationTitle.textContent = "Justificación normativa (AGE)";
+
+        const explanationText = document.createElement("p");
+        explanationText.textContent = item.explanation;
+
+        explanationDiv.appendChild(explanationTitle);
+        explanationDiv.appendChild(explanationText);
+        card.appendChild(explanationDiv);
+
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    function updateSelectionVisuals(questionIndex, selectedKey) {
+      const card = document.getElementById(`q-card-${questionIndex}`);
+      card.classList.add("answered");
+
+      ["a", "b", "c", "d"].forEach((key) => {
+        const label = document.getElementById(`opt-label-${questionIndex}-${key}`);
+        if (key === selectedKey) {
+          label.classList.add("selected");
+        } else {
+          label.classList.remove("selected");
+        }
+      });
+    }
+
+    function updateProgress() {
+      let answeredCount = 0;
+      quizData.forEach((_, index) => {
+        const checked = document.querySelector(`input[name="question_${index}"]:checked`);
+        if (checked) answeredCount++;
+      });
+
+      const pct = Math.round((answeredCount / quizData.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressText.textContent = `${answeredCount} / ${quizData.length}`;
+    }
+
+    // Corrección del test
+    function gradeQuiz() {
+      isGraded = true;
+      let hits = 0;
+      let errors = 0;
+      let blank = 0;
+
+      quizData.forEach((item, index) => {
+        const selectedInput = document.querySelector(`input[name="question_${index}"]:checked`);
+        const userChoice = selectedInput ? selectedInput.value : null;
+        const correctChoice = item.correct;
+
+        // Deshabilitar radios tras corregir y limpiar clases previas
+        ["a", "b", "c", "d"].forEach((key) => {
+          const label = document.getElementById(`opt-label-${index}-${key}`);
+          const input = label.querySelector("input");
+          input.disabled = true;
+          label.classList.remove("selected", "state-correct", "state-incorrect", "state-solution");
+
+          const existingTag = label.querySelector(".status-tag");
+          if (existingTag) existingTag.remove();
+        });
+
+        if (userChoice === null) {
+          // Pregunta en blanco: marcar correcta en azul
+          blank++;
+          const correctLabel = document.getElementById(`opt-label-${index}-${correctChoice}`);
+          correctLabel.classList.add("state-solution");
+          addStatusTag(correctLabel, "Correcta");
+        } else if (userChoice === correctChoice) {
+          // Respuesta correcta: marcar elegida en verde
+          hits++;
+          const chosenLabel = document.getElementById(`opt-label-${index}-${userChoice}`);
+          chosenLabel.classList.add("state-correct");
+          addStatusTag(chosenLabel, "✓ Acierto");
+        } else {
+          // Respuesta incorrecta: elegida en rojo y correcta en azul
+          errors++;
+          const chosenLabel = document.getElementById(`opt-label-${index}-${userChoice}`);
+          chosenLabel.classList.add("state-incorrect");
+          addStatusTag(chosenLabel, "✕ Fallo");
+
+          const correctLabel = document.getElementById(`opt-label-${index}-${correctChoice}`);
+          correctLabel.classList.add("state-solution");
+          addStatusTag(correctLabel, "Válida");
+        }
+
+        // Mostrar explicación motivada
+        const explanationBox = document.getElementById(`explanation-${index}`);
+        explanationBox.classList.add("visible");
+      });
+
+      // Actualizar panel resumen
+      totalHitsEl.textContent = hits;
+      totalErrorsEl.textContent = errors;
+      totalBlankEl.textContent = blank;
+      const accuracy = Math.round((hits / quizData.length) * 100);
+      scorePercentageEl.textContent = `${accuracy}% de acierto (${hits}/${quizData.length})`;
+
+      resultsPanel.classList.add("visible");
+      resultsPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function addStatusTag(labelElement, text) {
+      const tag = document.createElement("span");
+      tag.className = "status-tag";
+      tag.textContent = text;
+      labelElement.appendChild(tag);
+    }
+
+    // Reinicio completo del test
+    function resetQuiz() {
+      isGraded = false;
+
+      quizData.forEach((_, index) => {
+        const card = document.getElementById(`q-card-${index}`);
+        card.classList.remove("answered");
+
+        ["a", "b", "c", "d"].forEach((key) => {
+          const label = document.getElementById(`opt-label-${index}-${key}`);
+          const input = label.querySelector("input");
+          input.checked = false;
+          input.disabled = false;
+
+          label.classList.remove("selected", "state-correct", "state-incorrect", "state-solution");
+          const existingTag = label.querySelector(".status-tag");
+          if (existingTag) existingTag.remove();
+        });
+
+        const explanationBox = document.getElementById(`explanation-${index}`);
+        explanationBox.classList.remove("visible");
+      });
+
+      resultsPanel.classList.remove("visible");
+      totalHitsEl.textContent = "0";
+      totalErrorsEl.textContent = "0";
+      totalBlankEl.textContent = "0";
+      scorePercentageEl.textContent = "0% de acierto";
+
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Alternar visibilidad del enunciado
+    toggleStatementBtn.addEventListener("click", () => {
+      const isCollapsed = statementBody.classList.toggle("collapsed");
+      toggleStatementBtn.setAttribute("aria-expanded", String(!isCollapsed));
+      toggleStatementLabel.textContent = isCollapsed ? "Mostrar enunciado" : "Ocultar enunciado";
+    });
+
+    gradeBtn.addEventListener("click", gradeQuiz);
+    resetBtn.addEventListener("click", resetQuiz);
+
+    // Inicializar
+    renderQuiz();
+  </script>
+</body>
+</html>

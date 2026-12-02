@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supuesto Práctico nº 33 · Gestión Financiera (AGE C1)</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-hover: #cbd5e1;
+
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-soft: #eff6ff;
+      --accent: #0284c7;
+
+      /* Feedback Colors */
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+      --green-badge: #15803d;
+
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #7f1d1d;
+      --red-badge: #b91c1c;
+
+      --blue-bg: #dbeafe;
+      --blue-border: #2563eb;
+      --blue-text: #1e3a8a;
+      --blue-badge: #1d4ed8;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 104px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 680px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: -1.25rem auto 0;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Enunciado Card */
+    .case-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-light);
+      margin-bottom: 1.75rem;
+      overflow: hidden;
+    }
+
+    .case-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.4rem;
+      background: linear-gradient(to right, #f8fafc, #eff6ff);
+      border-bottom: 1px solid var(--border-light);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .case-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .case-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .case-title-group h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .case-title-group span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .toggle-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+
+    .case-header:hover .toggle-btn {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .case-body {
+      padding: 1.4rem 1.5rem;
+      color: #1e293b;
+      font-size: 0.97rem;
+      line-height: 1.72;
+      border-left: 4px solid var(--primary-light);
+      background: #ffffff;
+    }
+
+    .case-body p + p {
+      margin-top: 0.9rem;
+    }
+
+    .case-body.collapsed {
+      display: none;
+    }
+
+    /* Progress Strip */
+    .progress-bar-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .progress-info {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .progress-info strong {
+      color: var(--primary);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 1.4rem 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-card.card-correct {
+      border-color: var(--green-border);
+    }
+
+    .question-card.card-incorrect {
+      border-color: var(--red-border);
+    }
+
+    .question-card.card-blank {
+      border-color: var(--blue-border);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .question-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .q-status-pill {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .q-status-pill.pill-correct {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-badge);
+      border: 1px solid var(--green-border);
+    }
+
+    .q-status-pill.pill-incorrect {
+      display: inline-block;
+      background: var(--red-bg);
+      color: var(--red-badge);
+      border: 1px solid var(--red-border);
+    }
+
+    .q-status-pill.pill-blank {
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue-badge);
+      border: 1px solid var(--blue-border);
+    }
+
+    /* Options */
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .option-label input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #94a3b8;
+      border-radius: 50%;
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      background: #ffffff;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .option-label input[type="radio"]::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.15s ease;
+      background-color: var(--primary);
+    }
+
+    .option-label input[type="radio"]:checked {
+      border-color: var(--primary);
+    }
+
+    .option-label input[type="radio"]:checked::before {
+      transform: scale(1);
+    }
+
+    .option-label.selected:not(.state-correct):not(.state-incorrect):not(.state-valid) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 1.35rem;
+    }
+
+    .option-text {
+      flex: 1;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .option-tag {
+      display: none;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    /* Graded Option States */
+    .option-label.disabled {
+      cursor: default;
+    }
+
+    .option-label.disabled:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-light);
+    }
+
+    /* User marked CORRECT -> Green */
+    .option-label.state-correct,
+    .option-label.state-correct:hover {
+      background-color: var(--green-bg) !important;
+      border-color: var(--green-border) !important;
+      color: var(--green-text) !important;
+    }
+
+    .option-label.state-correct .option-letter,
+    .option-label.state-correct .option-text {
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-label.state-correct input[type="radio"] {
+      border-color: var(--green-border);
+    }
+
+    .option-label.state-correct input[type="radio"]::before {
+      background-color: var(--green-border);
+    }
+
+    .option-label.state-correct .option-tag {
+      display: inline-block;
+      background: var(--green-badge);
+      color: #ffffff;
+    }
+
+    /* User marked INCORRECT -> Red */
+    .option-label.state-incorrect,
+    .option-label.state-incorrect:hover {
+      background-color: var(--red-bg) !important;
+      border-color: var(--red-border) !important;
+      color: var(--red-text) !important;
+    }
+
+    .option-label.state-incorrect .option-letter,
+    .option-label.state-incorrect .option-text {
+      color: var(--red-text);
+      font-weight: 600;
+    }
+
+    .option-label.state-incorrect input[type="radio"] {
+      border-color: var(--red-border);
+    }
+
+    .option-label.state-incorrect input[type="radio"]::before {
+      background-color: var(--red-border);
+    }
+
+    .option-label.state-incorrect .option-tag {
+      display: inline-block;
+      background: var(--red-badge);
+      color: #ffffff;
+    }
+
+    /* Valid answer when failed or blank -> Blue */
+    .option-label.state-valid,
+    .option-label.state-valid:hover {
+      background-color: var(--blue-bg) !important;
+      border-color: var(--blue-border) !important;
+      color: var(--blue-text) !important;
+    }
+
+    .option-label.state-valid .option-letter,
+    .option-label.state-valid .option-text {
+      color: var(--blue-text);
+      font-weight: 600;
+    }
+
+    .option-label.state-valid .option-tag {
+      display: inline-block;
+      background: var(--blue-badge);
+      color: #ffffff;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 1.1rem;
+      padding: 1rem 1.15rem;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .explanation-text {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.62;
+    }
+
+    .explanation-text strong {
+      color: #0f172a;
+    }
+
+    /* Results Panel */
+    .results-panel {
+      display: none;
+      margin-top: 2rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-lg);
+      padding: 1.75rem;
+      animation: slideUp 0.35s ease;
+    }
+
+    .results-panel.visible {
+      display: block;
+    }
+
+    .results-header {
+      text-align: center;
+      margin-bottom: 1.4rem;
+    }
+
+    .results-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .results-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-card {
+      padding: 1.15rem 1rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1.5px solid transparent;
+    }
+
+    .stat-card.stat-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .stat-card.stat-incorrect {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .stat-card.stat-blank {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+      color: var(--blue-text);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-summary-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .score-summary-bar strong {
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    /* Floating Action Bar */
+    .floating-actions {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-light);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      padding: 0.85rem 1rem;
+      z-index: 50;
+    }
+
+    .actions-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 0.78rem 1.6rem;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border-hover);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: var(--text-secondary);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 1.6rem 1rem 2.2rem;
+      }
+
+      .question-card {
+        padding: 1.15rem 1.05rem;
+      }
+
+      .question-header {
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .option-label {
+        padding: 0.78rem 0.85rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .actions-inner {
+        width: 100%;
+      }
+
+      .btn {
+        flex: 1;
+        padding: 0.78rem 1rem;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge">Oposiciones AGE · Subgrupo C1</span>
+        <span class="badge">Gestión Financiera</span>
+        <span class="badge">20 Preguntas</span>
+      </div>
+      <h1>Supuesto Práctico nº 33</h1>
+      <p>Modificaciones presupuestarias (LGP), subvenciones públicas (LGS) y régimen retributivo y de nóminas de los funcionarios públicos.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Enunciado del Supuesto -->
+    <section class="case-card" aria-label="Enunciado del supuesto práctico">
+      <div class="case-header" id="caseToggle" role="button" tabindex="0" aria-expanded="true">
+        <div class="case-title-group">
+          <div class="case-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <div>
+            <h2>Enunciado del Supuesto Práctico nº 33</h2>
+            <span>Pulsa para mostrar u ocultar el texto del caso</span>
+          </div>
+        </div>
+        <span class="toggle-btn" id="caseToggleLabel">Ocultar texto</span>
+      </div>
+      <div class="case-body" id="caseBody">
+        <p>El Ministerio de Educación, Formación Profesional y Deportes, a través de un Organismo Autónomo cuyo presupuesto, en este ejercicio asciende a 26.000.000 euros concede subvenciones para la realización de películas de carácter socio-cultural. Este gasto será realizado con cargo al crédito asignado a la aplicación presupuestaria 18.105 302A 471.</p>
+        <p>Durante el ejercicio, el Organismo Autónomo sufre una necesidad de crédito por importe de 90.000 euros dentro de la aplicación presupuestaria citada anteriormente, el gasto a realizar tiene carácter de urgencia y ha de realizarse en el ejercicio, cubriendo esta insuficiencia con aportaciones del Estado desde créditos de la misma naturaleza económica y no existiendo otra forma de cubrir la necesidad.</p>
+        <p>En el mes de junio de este mismo ejercicio, el Ministerio concede subvenciones a Instituciones sin fines de lucro con cargo a la aplicación presupuestaria 18.02 320B 480.</p>
+        <p>El crédito de esta aplicación presupuestaria resulta insuficiente en 36.000 euros, esta necesidad se cubrirá con remanente que no va a ser utilizado en la aplicación presupuestaria 18.02 320B 215, para lo que el Ministerio inició el oportuno expediente de modificación presupuestaria.</p>
+        <p>Don Luis Pérez, funcionario por oposición del Cuerpo de Técnicos de Gestión de la Administración Civil del Estado, toma posesión el día 15 de marzo de este año, su puesto de trabajo corresponde a la relación de puestos de trabajo del Ministerio de Educación, Formación Profesional y Deportes.</p>
+        <p>Como es su primer trabajo dentro de las Administraciones Públicas se plantea cuáles serán sus retribuciones, y en este sentido le consulta a un amigo que es compañero de cuerpo y, que tiene destino en el Ministerio de Hacienda desde hace cuatro años, que le aconseja que le pregunte al Habilitado, ya que él desconoce las retribuciones que podrá percibir en su puesto, al ser de nuevo ingreso.</p>
+      </div>
+    </section>
+
+    <!-- Barra de progreso -->
+    <div class="progress-bar-wrap" aria-live="polite">
+      <div class="progress-info">Respondidas: <strong id="answeredCount">0</strong> / 20</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Contenedor de preguntas -->
+    <form id="quizForm" novalidate>
+      <div class="questions-list" id="questionsContainer"></div>
+    </form>
+
+    <!-- Panel Resumen de Resultados -->
+    <section class="results-panel" id="resultsPanel" aria-live="polite">
+      <div class="results-header">
+        <h2>Resultados del Supuesto Práctico nº 33</h2>
+        <p id="resultsSubtitle">Revisa debajo de cada pregunta la justificación normativa detallada.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-correct">
+          <div class="stat-number" id="totalCorrect">0</div>
+          <div class="stat-label">Aciertos totales</div>
+        </div>
+        <div class="stat-card stat-incorrect">
+          <div class="stat-number" id="totalIncorrect">0</div>
+          <div class="stat-label">Errores totales</div>
+        </div>
+        <div class="stat-card stat-blank">
+          <div class="stat-number" id="totalBlank">0</div>
+          <div class="stat-label">Preguntas en blanco</div>
+        </div>
+      </div>
+      <div class="score-summary-bar">
+        <span>Porcentaje de acierto bruto: <strong id="accuracyPercent">0%</strong></span>
+        <span>Nota neta (acierto +1 / fallo -1/3): <strong id="netScore">0,00 / 20</strong></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra de botones flotante -->
+  <div class="floating-actions">
+    <div class="actions-inner">
+      <button type="button" class="btn btn-primary" id="gradeBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        Corregir Test
+      </button>
+      <button type="button" class="btn btn-secondary" id="resetBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        Reiniciar Test
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        number: 1,
+        question: "1. La subvención para la Institución sin fin de lucro se encuentra incluida en el programa:",
+        options: {
+          a: "302A.",
+          b: "320B.",
+          c: "480.",
+          d: "471."
+        },
+        correct: "b",
+        explanation: "Conforme a los <strong>artículos 40 y 41 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP)</strong> y la estructura presupuestaria de los Presupuestos Generales del Estado, la aplicación presupuestaria <strong>18.02 320B 480</strong> (destinada a Instituciones sin fines de lucro) se desglosa en: clasificación orgánica (<strong>18.02</strong>), clasificación por programas (<strong>320B</strong>, que identifica el programa de gasto) y clasificación económica (<strong>480</strong>, Capítulo 4, Artículo 48, Concepto 480)."
+      },
+      {
+        number: 2,
+        question: "2. Si la subvención se destinase a Comunidades Autónomas, estaría incluida en el artículo:",
+        options: {
+          a: "45.",
+          b: "46.",
+          c: "43.",
+          d: "44."
+        },
+        correct: "a",
+        explanation: "De acuerdo con la clasificación económica del estado de gastos regulada en el <strong>artículo 40 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP)</strong> y desarrollada en las Órdenes del Ministerio de Hacienda por las que se dictan las normas para la elaboración de los Presupuestos Generales del Estado, dentro del <strong>Capítulo 4 (Transferencias corrientes)</strong>, las transferencias destinadas a las <strong>Comunidades Autónomas</strong> se imputan al <strong>artículo 45</strong> (mientras que el 43 corresponde a otras entidades del sector público estatal, el 44 a sociedades mercantiles estatales y entidades públicas empresariales, y el 46 a Entidades Locales)."
+      },
+      {
+        number: 3,
+        question: "3. ¿Qué modificación presupuestaria deberá solicitar el Organismo Autónomo para hacer frente a la insuficiencia de crédito surgida en el gasto urgente?:",
+        options: {
+          a: "Crédito extraordinario.",
+          b: "Suplemento de crédito.",
+          c: "Transferencia de crédito.",
+          d: "Ampliación de crédito."
+        },
+        correct: "b",
+        explanation: "Según establece el <strong>artículo 56.1 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP)</strong>, cuando haya de realizarse con cargo al presupuesto de un organismo autónomo algún gasto que no pueda demorarse hasta el ejercicio siguiente y <strong>sea insuficiente y no ampliable</strong> el crédito consignado en su presupuesto, se tramitará un <strong>suplemento de crédito</strong> (a diferencia del crédito extraordinario, que procede únicamente cuando no existe crédito previamente dotado)."
+      },
+      {
+        number: 4,
+        question: "4. ¿Qué órgano es competente para autorizar la modificación planteada en la pregunta anterior?:",
+        options: {
+          a: "Ministro de Hacienda.",
+          b: "Consejo de Ministros.",
+          c: "Cortes Generales.",
+          d: "Ministro de Educación y Formación Profesional y Deportes."
+        },
+        correct: "c",
+        explanation: "Conforme al <strong>artículo 56.2 y 56.3 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP)</strong>, los Presidentes o Directores de los organismos autónomos y el Ministro de Hacienda solo son competentes para autorizar suplementos de crédito en organismos autónomos <strong>cuando se financien con remanente de tesorería o con mayores ingresos</strong> sobre los previstos inicialmente. Al financiarse en este supuesto <em>«con aportaciones del Estado desde créditos de la misma naturaleza económica»</em>, la aprobación corresponde a las <strong>Cortes Generales</strong> mediante Ley (artículo 56.3 en relación con el artículo 55 LGP)."
+      },
+      {
+        number: 5,
+        question: "5. Indique la modificación presupuestaria que habrá de solicitar el Ministerio para cubrir la insuficiencia de la aplicación 18.02 320B 480:",
+        options: {
+          a: "Crédito extraordinario.",
+          b: "Transferencia de crédito.",
+          c: "Suplemento de crédito.",
+          d: "Ampliación de crédito."
+        },
+        correct: "b",
+        explanation: "De conformidad con el <strong>artículo 52.1 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP)</strong>, las <strong>transferencias de crédito</strong> son traspasos de dotaciones entre créditos. En este caso se traspasan 36.000 euros desde el remanente no utilizado de la aplicación <strong>18.02 320B 215</strong> (Capítulo 2, operaciones corrientes) a la aplicación <strong>18.02 320B 480</strong> (Capítulo 4, operaciones corrientes) dentro del mismo servicio y programa, respetando todas las limitaciones legales del artículo 52.1 LGP."
+      },
+      {
+        number: 6,
+        question: "6. Órgano competente para autorizar la modificación solicitada en la pregunta anterior, según la Ley General Presupuestaria:",
+        options: {
+          a: "Ministro de Educación, Formación Profesional y Deportes.",
+          b: "Ministro de Hacienda.",
+          c: "Consejo de Ministros.",
+          d: "Cortes Generales."
+        },
+        correct: "a",
+        explanation: "Según dispone el <strong>artículo 63.1.a) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP)</strong>, los titulares de los distintos departamentos ministeriales (en este supuesto, el <strong>Ministro de Educación, Formación Profesional y Deportes</strong>) son competentes para autorizar, previo informe favorable de la Intervención Delegada competente, las <strong>transferencias entre créditos de un mismo programa o entre programas de un mismo servicio</strong> (ambas aplicaciones pertenecen al servicio 18.02 y al programa 320B), siempre que no afecten a créditos de personal ni incurran en las prohibiciones del artículo 52.1 LGP."
+      },
+      {
+        number: 7,
+        question: "7. Documento contable a expedir para contabilizar la modificación presupuestaria solicitada en el apartado 5:",
+        options: {
+          a: '"MC" y "MD".',
+          b: '"MC" y "PR".',
+          c: '"MC" y "MC/".',
+          d: '"OK" y "MC".'
+        },
+        correct: "c",
+        explanation: "Conforme a la <strong>Orden del Ministerio de Economía y Hacienda de 1 de febrero de 1996</strong>, por la que se aprueba la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Regla 12 y siguientes sobre modificaciones de crédito), la contabilización de una transferencia de crédito requiere expedir un documento contable <strong>\"MC\"</strong> (Modificación de Crédito positiva) para registrar el aumento de crédito en la aplicación receptora (18.02 320B 480) y un documento contable <strong>\"MC/\"</strong> (Modificación de Crédito de signo negativo o barrado) para contabilizar la baja de crédito en la aplicación cedente (18.02 320B 215)."
+      },
+      {
+        number: 8,
+        question: "8. Como norma general, ¿qué órgano es competente para conceder subvenciones en un Ministerio?:",
+        options: {
+          a: "El Ministro de Hacienda.",
+          b: "El Consejo de Ministros.",
+          c: "El Titular del departamento ministerial.",
+          d: "El Interventor General de la Administración del Estado."
+        },
+        correct: "c",
+        explanation: "De acuerdo con el <strong>artículo 10.1 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS)</strong>, los <strong>Ministros</strong> (titulares de los departamentos ministeriales) y los Secretarios de Estado en la Administración General del Estado son los órganos competentes para conceder subvenciones, en sus respectivos ámbitos, previa consignación presupuestaria para este fin."
+      },
+      {
+        number: 9,
+        question: "9. No obstante lo establecido en la pregunta anterior, para autorizar la concesión de la subvención cuando el gasto a aprobar sea de 12.500.000 euros, será necesaria autorización previa de:",
+        options: {
+          a: "Ministro de Hacienda.",
+          b: "Ministro de Educación, Formación Profesional y Deportes.",
+          c: "Dirección General de Presupuestos.",
+          d: "Consejo de Ministros."
+        },
+        correct: "d",
+        explanation: "Establece el <strong>artículo 10.2 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS)</strong> que cuando el gasto a aprobar sea <strong>superior a 12 millones de euros</strong>, será necesario el acuerdo del <strong>Consejo de Ministros</strong> autorizando la concesión de la subvención (o la convocatoria, en el caso de subvenciones en régimen de concurrencia competitiva). Al ascender el gasto a 12.500.000 euros, requiere dicha autorización previa."
+      },
+      {
+        number: 10,
+        question: "10. Las cantidades a reintegrar por incumplimiento de la finalidad para la que la subvención fue concedida tendrán la consideración de:",
+        options: {
+          a: "Ingresos de derecho público.",
+          b: "Ingresos financieros.",
+          c: "Ingresos extraordinarios.",
+          d: "Ingresos a justificar."
+        },
+        correct: "a",
+        explanation: "Según dispone expresamente el <strong>artículo 38.1 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS)</strong>, las cantidades a reintegrar tendrán la consideración de <strong>ingresos de derecho público</strong>, resultando de aplicación para su cobranza lo previsto en la Ley General Presupuestaria (artículos 10 y siguientes de la Ley 47/2003, LGP), pudiendo exigirse por la vía administrativa de apremio."
+      },
+      {
+        number: 11,
+        question: "11. Las sanciones serán impuestas, como norma general, por:",
+        options: {
+          a: "Consejo de Ministros.",
+          b: "Intervención General de la Administración del Estado.",
+          c: "El Ministro de Educación, Formación Profesional y Deportes.",
+          d: "El Ministro de Hacienda."
+        },
+        correct: "c",
+        explanation: "Conforme al <strong>artículo 66.1 de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS)</strong>, la potestad sancionadora en materia de subvenciones en el ámbito de la Administración General del Estado será ejercida, como norma general, por los <strong>Ministros titulares de los departamentos ministeriales concedentes</strong> (en este caso, el Ministro de Educación, Formación Profesional y Deportes), sin perjuicio de las competencias atribuidas al Ministro de Hacienda o al Consejo de Ministros en determinados supuestos especiales."
+      },
+      {
+        number: 12,
+        question: "12. Si la subvención concedida por el Ministerio superase 12 millones de euros, ¿qué órgano aprueba el gasto?:",
+        options: {
+          a: "El Ministro de Hacienda.",
+          b: "El Ministro de Educación, Formación Profesional y Deportes.",
+          c: "El Consejo de Ministros.",
+          d: "Las Cortes Generales."
+        },
+        correct: "b",
+        explanation: "El <strong>artículo 10.2, párrafo segundo, de la Ley 38/2003, de 17 de noviembre, General de Subvenciones (LGS)</strong> determina expresamente que <strong>la autorización del Consejo de Ministros no implicará la aprobación del gasto</strong>, que corresponderá en todo caso al <strong>órgano competente para conceder la subvención</strong>, es decir, al titular del departamento ministerial (<strong>Ministro de Educación, Formación Profesional y Deportes</strong>), conforme al artículo 10.1 LGS y al artículo 74.1 de la Ley 47/2003, General Presupuestaria."
+      },
+      {
+        number: 13,
+        question: "13. Teniendo en cuenta que el funcionario, en cuestión, toma posesión de su cargo el día 15 de marzo:",
+        options: {
+          a: "Cobrará la totalidad del mes de marzo, teniendo en cuenta que es su primer mes en la función pública.",
+          b: "Le corresponderán la totalidad de las retribuciones básicas del mes correspondiente.",
+          c: "Le corresponderá la parte proporcional de los días trabajados realmente.",
+          d: "Le corresponderán 14 días de retribución, ya que el día de toma de posesión no se cuenta."
+        },
+        correct: "c",
+        explanation: "De conformidad con las Leyes de Presupuestos Generales del Estado (reglas sobre devengo de retribuciones) y la <strong>Orden de 30 de julio de 1992 sobre instrucciones para la confección de nóminas</strong>, las retribuciones básicas y complementarias de carácter fijo y periodicidad mensual se hacen efectivas por mensualidades completas con referencia al primer día hábil del mes, <strong>excepto en los supuestos de toma de posesión en el primer destino</strong>, en los que se liquidarán <strong>por días</strong> en la parte proporcional correspondiente a los días trabajados realmente desde la fecha de toma de posesión inclusive."
+      },
+      {
+        number: 14,
+        question: "14. La nómina con la que se le tendrá que hacer efectivo el pago será:",
+        options: {
+          a: "Nómina general.",
+          b: "Nómina de incidencias.",
+          c: "Nómina reducida.",
+          d: "Nómina parcial."
+        },
+        correct: "b",
+        explanation: "Según la <strong>Orden de 30 de julio de 1992</strong>, por la que se dictan instrucciones para la confección de nóminas, dentro de la estructura formal de la nómina, el estado de altas y variaciones constituye la <strong>nómina de incidencias</strong>, en la que deben figurar aquellos perceptores que experimenten cualquier variación respecto al mes anterior —como sucede con el alta en nómina de un funcionario de nuevo ingreso—, debiendo acompañarse los documentos justificativos correspondientes."
+      },
+      {
+        number: 15,
+        question: "15. El compañero de don Luis Pérez, que ingresó en la Función Pública hace cuatro años:",
+        options: {
+          a: "Tendrá derecho a trienios.",
+          b: "Tendrá derecho a un trienio.",
+          c: "Tendrá derecho a un trienio de distinto importe, que don Luis Pérez.",
+          d: "Tendrá derecho a un trienio y a la parte proporcional del cuarto año."
+        },
+        correct: "b",
+        explanation: "Conforme al <strong>artículo 23.b) del Texto Refundido de la Ley del Estatuto Básico del Empleado Público (TREBEP), aprobado por Real Decreto Legislativo 5/2015, de 30 de octubre</strong>, los trienios son una retribución básica consistente en una cantidad igual para cada Subgrupo o Grupo de clasificación profesional, por <strong>cada tres años de servicio</strong>. Al haber completado cuatro años de servicio efectivo, ha perfeccionado <strong>un trienio</strong> (sin que exista devengo proporcional por el cuarto año hasta que cumpla seis años)."
+      },
+      {
+        number: 16,
+        question: "16. Una semana después de haber comenzado la prestación de servicios, se encuentra don Luis en la obligación de trabajar por las noches con objeto de terminar un inventario que debe estar concluso en cinco días, para ello, él junto con su jefe de servicio trabajan no solo por la noche, sino también al mediodía, por este motivo le dice su superior que será recompensado con una cantidad. Esta cantidad será:",
+        options: {
+          a: "Un complemento de productividad.",
+          b: "Una gratificación por servicios extraordinarios.",
+          c: "Una cuantía compensatoria, que no recibe una denominación especial.",
+          d: "Un complemento personal."
+        },
+        correct: "b",
+        explanation: "De acuerdo con el <strong>artículo 24.d) del Texto Refundido de la Ley del Estatuto Básico del Empleado Público (TREBEP, Real Decreto Legislativo 5/2015)</strong> y el <strong>artículo 23.3.d) de la Ley 30/1984, de 2 de agosto</strong>, las <strong>gratificaciones por servicios extraordinarios</strong> son las retribuciones complementarias destinadas a remunerar los servicios extraordinarios prestados <strong>fuera de la jornada normal de trabajo</strong> (como la realización del inventario al mediodía y por las noches)."
+      },
+      {
+        number: 17,
+        question: "17. Observando Luis, que los servicios prestados para la elaboración del inventario le han supuesto un incremento en sus retribuciones, se plantea si tendrá derecho a que, en meses posteriores, se le encarguen trabajos semejantes para seguir percibiendo las mismas retribuciones:",
+        options: {
+          a: "Tendrá derecho preferente sobre sus otros compañeros.",
+          b: "Ha adquirido unos derechos adquiridos sobre la posibilidad de incrementar sus retribuciones.",
+          c: "La cuantía que ha percibido por sus servicios tiene carácter excepcional y no es fija en su cuantía, ni periódica en su devengo, y no genera derechos.",
+          d: "Las cuantías que no son básicas, no son periódicas en su devengo."
+        },
+        correct: "c",
+        explanation: "Establece expresamente el <strong>artículo 23.3.d) de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública</strong> (vigente en tanto se desarrollen las leyes de Función Pública conforme a la Disposición Final Cuarta del TREBEP), que las gratificaciones por servicios extraordinarios prestados fuera de la jornada normal <strong>en ningún caso podrán ser fijas en su cuantía y periódicas en su devengo</strong>, poseyendo naturaleza excepcional y no generando derecho alguno a su percepción futura."
+      },
+      {
+        number: 18,
+        question: "18. Una vez ordenado el pago, el habilitado recibirá el importe:",
+        options: {
+          a: "Bruto.",
+          b: "Neto.",
+          c: "Íntegro.",
+          d: "Líquido."
+        },
+        correct: "d",
+        explanation: "De acuerdo con la <strong>Orden de 30 de julio de 1992 sobre instrucciones para la confección de nóminas</strong> y la <strong>Orden de 1 de febrero de 1996 de operatoria contable</strong>, los libramientos para el abono de las retribuciones del personal se expiden a favor de la Habilitación por el <strong>importe líquido</strong> a percibir tras deducir del importe íntegro las retenciones del IRPF, cuotas de Seguridad Social o derechos pasivos, mutualidades y demás descuentos reglamentarios."
+      },
+      {
+        number: 19,
+        question: "19. ¿Qué proporción de la paga extraordinaria de junio le corresponde?:",
+        options: {
+          a: "Completa.",
+          b: "5 meses completos.",
+          c: "78/182.",
+          d: "108/182."
+        },
+        correct: "c",
+        explanation: "Conforme al <strong>artículo 33 de la Ley 33/1987, de 23 de diciembre, de Presupuestos Generales del Estado para 1988</strong> (y las sucesivas Leyes de Presupuestos Generales del Estado), la paga extraordinaria de junio comprende el período de devengo del <strong>1 de diciembre al 31 de mayo</strong> (<strong>182 días</strong> en año no bisiesto: 31 + 31 + 28 + 31 + 30 + 31). Cuando los servicios prestados son inferiores al semestre completo, se abona proporcionalmente a razón de <strong>1/182 por cada día de servicio</strong>. Al tomar posesión el <strong>15 de marzo</strong>, computa <strong>17 días</strong> de marzo (del 15 al 31 inclusive) + <strong>30 días</strong> de abril + <strong>31 días</strong> de mayo = <strong>78 días</strong>, es decir, <strong>78/182</strong>."
+      },
+      {
+        number: 20,
+        question: "20. ¿Antes de qué día del mes correspondiente debe el habilitado remitir a la oficina de contabilidad la nómina correspondiente?:",
+        options: {
+          a: "Día 3.",
+          b: "Día 5.",
+          c: "Día 7.",
+          d: "Día 8."
+        },
+        correct: "c",
+        explanation: "Según establece la <strong>Orden de 30 de julio de 1992 sobre instrucciones para la confección de nóminas</strong> (Instrucción Quinta, sobre tramitación y rendición de cuentas justificativas), los Habilitados deben remitir las nóminas aprobadas junto con sus justificantes a la Oficina de Contabilidad correspondiente <strong>antes del día 7 de cada mes</strong>."
+      }
+    ];
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const progressFillEl = document.getElementById("progressFill");
+    const resultsPanel = document.getElementById("resultsPanel");
+    const totalCorrectEl = document.getElementById("totalCorrect");
+    const totalIncorrectEl = document.getElementById("totalIncorrect");
+    const totalBlankEl = document.getElementById("totalBlank");
+    const accuracyPercentEl = document.getElementById("accuracyPercent");
+    const netScoreEl = document.getElementById("netScore");
+    const gradeBtn = document.getElementById("gradeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const caseToggle = document.getElementById("caseToggle");
+    const caseBody = document.getElementById("caseBody");
+    const caseToggleLabel = document.getElementById("caseToggleLabel");
+
+    let isGraded = false;
+
+    // Toggle Enunciado
+    function toggleCase() {
+      const collapsed = caseBody.classList.toggle("collapsed");
+      caseToggle.setAttribute("aria-expanded", String(!collapsed));
+      caseToggleLabel.textContent = collapsed ? "Mostrar texto" : "Ocultar texto";
+    }
+
+    caseToggle.addEventListener("click", toggleCase);
+    caseToggle.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCase();
+      }
+    });
+
+    // Render Questions
+    function renderQuiz() {
+      questionsContainer.innerHTML = "";
+
+      quizData.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `card-q${item.number}`;
+
+        const optionKeys = ["a", "b", "c", "d"];
+        const optionsHtml = optionKeys
+          .map((key) => {
+            return `
+              <label class="option-label" id="label-q${item.number}-${key}" for="q${item.number}_${key}">
+                <input type="radio" name="q${item.number}" id="q${item.number}_${key}" value="${key}" />
+                <span class="option-letter">${key})</span>
+                <span class="option-text">${item.options[key]}</span>
+                <span class="option-tag" id="tag-q${item.number}-${key}"></span>
+              </label>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="question-header">
+            <h3 class="question-title">${item.question}</h3>
+            <span class="q-status-pill" id="pill-q${item.number}"></span>
+          </div>
+          <div class="options-group">
+            ${optionsHtml}
+          </div>
+          <div class="explanation-box" id="exp-q${item.number}">
+            <div class="explanation-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              Justificación Normativa (AGE)
+            </div>
+            <p class="explanation-text">${item.explanation}</p>
+          </div>
+        `;
+
+        questionsContainer.appendChild(card);
+      });
+
+      // Attach change listeners
+      const radios = document.querySelectorAll('#quizForm input[type="radio"]');
+      radios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (isGraded) return;
+          const qName = radio.name;
+          document.querySelectorAll(`input[name="${qName}"]`).forEach((r) => {
+            r.parentElement.classList.toggle("selected", r.checked);
+          });
+          updateProgress();
+        });
+      });
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      quizData.forEach((item) => {
+        const checked = document.querySelector(`input[name="q${item.number}"]:checked`);
+        if (checked) answered++;
+      });
+      answeredCountEl.textContent = answered;
+      const pct = Math.round((answered / quizData.length) * 100);
+      progressFillEl.style.width = `${pct}%`;
+    }
+
+    // Corregir Test
+    function gradeQuiz() {
+      isGraded = true;
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let blankCount = 0;
+
+      quizData.forEach((item) => {
+        const card = document.getElementById(`card-q${item.number}`);
+        const pill = document.getElementById(`pill-q${item.number}`);
+        const expBox = document.getElementById(`exp-q${item.number}`);
+        const selectedInput = document.querySelector(`input[name="q${item.number}"]:checked`);
+        const allInputs = document.querySelectorAll(`input[name="q${item.number}"]`);
+
+        // Disable inputs and reset previous state classes
+        allInputs.forEach((inp) => {
+          inp.disabled = true;
+          const lbl = inp.parentElement;
+          lbl.classList.add("disabled");
+          lbl.classList.remove("selected", "state-correct", "state-incorrect", "state-valid");
+          const tag = document.getElementById(`tag-q${item.number}-${inp.value}`);
+          tag.textContent = "";
+        });
+
+        card.classList.remove("card-correct", "card-incorrect", "card-blank");
+        pill.className = "q-status-pill";
+
+        if (!selectedInput) {
+          // Blank answer -> mark correct option in BLUE
+          blankCount++;
+          card.classList.add("card-blank");
+          pill.classList.add("pill-blank");
+          pill.textContent = "En blanco";
+
+          const validLabel = document.getElementById(`label-q${item.number}-${item.correct}`);
+          const validTag = document.getElementById(`tag-q${item.number}-${item.correct}`);
+          validLabel.classList.add("state-valid");
+          validTag.textContent = "Respuesta correcta";
+        } else if (selectedInput.value === item.correct) {
+          // Correct answer -> mark selected option in GREEN
+          correctCount++;
+          card.classList.add("card-correct");
+          pill.classList.add("pill-correct");
+          pill.textContent = "Correcta";
+
+          const correctLabel = document.getElementById(`label-q${item.number}-${item.correct}`);
+          const correctTag = document.getElementById(`tag-q${item.number}-${item.correct}`);
+          correctLabel.classList.add("state-correct");
+          correctTag.textContent = "Correcta";
+        } else {
+          // Incorrect answer -> mark user option in RED and valid option in BLUE
+          incorrectCount++;
+          card.classList.add("card-incorrect");
+          pill.classList.add("pill-incorrect");
+          pill.textContent = "Incorrecta";
+
+          const wrongLabel = document.getElementById(`label-q${item.number}-${selectedInput.value}`);
+          const wrongTag = document.getElementById(`tag-q${item.number}-${selectedInput.value}`);
+          wrongLabel.classList.add("state-incorrect");
+          wrongTag.textContent = "Tu respuesta";
+
+          const validLabel = document.getElementById(`label-q${item.number}-${item.correct}`);
+          const validTag = document.getElementById(`tag-q${item.number}-${item.correct}`);
+          validLabel.classList.add("state-valid");
+          validTag.textContent = "Respuesta correcta";
+        }
+
+        // Show legal explanation
+        expBox.classList.add("visible");
+      });
+
+      // Populate Summary Panel
+      totalCorrectEl.textContent = correctCount;
+      totalIncorrectEl.textContent = incorrectCount;
+      totalBlankEl.textContent = blankCount;
+
+      const accuracy = Math.round((correctCount / quizData.length) * 100);
+      const rawNet = Math.max(0, correctCount - incorrectCount / 3);
+      accuracyPercentEl.textContent = `${accuracy}%`;
+      netScoreEl.textContent = `${rawNet.toFixed(2).replace(".", ",")} / 20`;
+
+      resultsPanel.classList.add("visible");
+      resultsPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // Reiniciar Test
+    function resetQuiz() {
+      isGraded = false;
+
+      quizData.forEach((item) => {
+        const card = document.getElementById(`card-q${item.number}`);
+        const pill = document.getElementById(`pill-q${item.number}`);
+        const expBox = document.getElementById(`exp-q${item.number}`);
+        const allInputs = document.querySelectorAll(`input[name="q${item.number}"]`);
+
+        card.classList.remove("card-correct", "card-incorrect", "card-blank");
+        pill.className = "q-status-pill";
+        pill.textContent = "";
+        expBox.classList.remove("visible");
+
+        allInputs.forEach((inp) => {
+          inp.checked = false;
+          inp.disabled = false;
+          const lbl = inp.parentElement;
+          lbl.classList.remove("disabled", "selected", "state-correct", "state-incorrect", "state-valid");
+          const tag = document.getElementById(`tag-q${item.number}-${inp.value}`);
+          tag.textContent = "";
+        });
+      });
+
+      resultsPanel.classList.remove("visible");
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    gradeBtn.addEventListener("click", gradeQuiz);
+    resetBtn.addEventListener("click", resetQuiz);
+
+    // Initialize
+    renderQuiz();
+  </script>
+</body>
+</html>

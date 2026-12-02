@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supuesto Práctico nº 34 · Gestión Financiera (AGE C1)</title>
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-header: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+
+      /* Colores de corrección solicitados */
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+
+      --incorrect-bg: #fee2e2;
+      --incorrect-border: #dc2626;
+      --incorrect-text: #7f1d1d;
+
+      --missed-bg: #dbeafe;
+      --missed-border: #2563eb;
+      --missed-text: #1e3a8a;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 30px -6px rgba(15, 23, 42, 0.16);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 105px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior sticky de progreso */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-age {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .btn-toggle-enunciado {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-toggle-enunciado:hover {
+      background: #dbeafe;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 920px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Hero / Cabecera del Supuesto */
+    .hero-card {
+      background: var(--bg-header);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    /* Tarjeta del Enunciado Base */
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid #1e3a8a;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 26px;
+    }
+
+    .case-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .case-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .case-text {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid #cbd5e1;
+      margin-bottom: 18px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.88rem;
+    }
+
+    table.budget-table th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: center;
+      padding: 11px 10px;
+      border-right: 1px solid #334155;
+      line-height: 1.3;
+    }
+
+    table.budget-table th:first-child {
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    table.budget-table td {
+      padding: 10px 10px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    table.budget-table td:first-child {
+      text-align: left;
+      padding-left: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+
+    table.budget-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.budget-table tbody tr:hover td {
+      background-color: #f1f5f9;
+    }
+
+    .retribuciones-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .retribuciones-list {
+      list-style: none;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .retribuciones-list li {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    .retribuciones-list li span:first-child {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .retribuciones-list li span:last-child {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Tarjetas de Preguntas */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .question-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .question-card.status-correct {
+      border-left: 5px solid var(--correct-border);
+    }
+
+    .question-card.status-incorrect {
+      border-left: 5px solid var(--incorrect-border);
+    }
+
+    .question-card.status-blank {
+      border-left: 5px solid var(--missed-border);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .q-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #bfdbfe;
+      margin-top: 1px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .option-label:hover:not(.locked) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-label input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: #f8fafc;
+      transition: all 0.18s ease;
+    }
+
+    .option-label input[type="radio"]:checked ~ .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-label:has(input[type="radio"]:checked):not(.opt-correct):not(.opt-incorrect):not(.opt-missed) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-content {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .option-badge {
+      display: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    /* Estados de Corrección en Opciones */
+    .option-label.locked {
+      cursor: default;
+    }
+
+    /* Verde: Marcada por el usuario y es CORRECTA */
+    .option-label.opt-correct {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+    }
+
+    .option-label.opt-correct .option-letter {
+      background-color: var(--correct-border) !important;
+      border-color: var(--correct-border) !important;
+      color: #ffffff !important;
+    }
+
+    .option-label.opt-correct .option-content {
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-label.opt-correct .option-badge {
+      display: inline-block;
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    /* Rojo: Marcada por el usuario y es INCORRECTA */
+    .option-label.opt-incorrect {
+      background-color: var(--incorrect-bg) !important;
+      border-color: var(--incorrect-border) !important;
+      color: var(--incorrect-text) !important;
+    }
+
+    .option-label.opt-incorrect .option-letter {
+      background-color: var(--incorrect-border) !important;
+      border-color: var(--incorrect-border) !important;
+      color: #ffffff !important;
+    }
+
+    .option-label.opt-incorrect .option-content {
+      color: var(--incorrect-text);
+      font-weight: 600;
+    }
+
+    .option-label.opt-incorrect .option-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    /* Azul: Opción que era realmente correcta cuando el usuario falla o deja en blanco */
+    .option-label.opt-missed {
+      background-color: var(--missed-bg) !important;
+      border-color: var(--missed-border) !important;
+      color: var(--missed-text) !important;
+    }
+
+    .option-label.opt-missed .option-letter {
+      background-color: var(--missed-border) !important;
+      border-color: var(--missed-border) !important;
+      color: #ffffff !important;
+    }
+
+    .option-label.opt-missed .option-content {
+      color: var(--missed-text);
+      font-weight: 600;
+    }
+
+    .option-label.opt-missed .option-badge {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Bloque de Explicación Motivada (oculto hasta corregir) */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1e3a8a;
+      font-size: 0.91rem;
+      color: #1e293b;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Panel de Resultados Final */
+    .results-panel {
+      display: none;
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 2px solid #1e3a8a;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .results-panel.visible {
+      display: block;
+    }
+
+    .results-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .results-header h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .results-header p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .stat-box.aciertos {
+      background: var(--correct-bg);
+      border-color: #86efac;
+      color: var(--correct-text);
+    }
+
+    .stat-box.errores {
+      background: var(--incorrect-bg);
+      border-color: #fca5a5;
+      color: var(--incorrect-text);
+    }
+
+    .stat-box.blanco {
+      background: var(--missed-bg);
+      border-color: #93c5fd;
+      color: var(--missed-text);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Barra flotante inferior de acciones */
+    .floating-actions {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .actions-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      flex: 1;
+      max-width: 260px;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Modal de consulta rápida del supuesto */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 820px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive móvil */
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 22px 18px;
+      }
+
+      .hero-card h1 {
+        font-size: 1.32rem;
+      }
+
+      .case-card,
+      .question-card,
+      .results-panel {
+        padding: 18px 15px;
+      }
+
+      .progress-track {
+        width: 65px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .stat-value {
+        font-size: 1.65rem;
+      }
+
+      .btn {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior de progreso y acceso rápido al enunciado -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-title">
+        <span class="badge-age">AGE · C1</span>
+        <span>Supuesto 34</span>
+      </div>
+
+      <div class="progress-wrapper">
+        <span class="progress-text" id="progressText">0 / 20 respondidas</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <button type="button" class="btn-toggle-enunciado" id="openCaseModalBtn" title="Ver tabla y datos del supuesto">
+          📋 Ver Datos
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Cabecera principal -->
+    <section class="hero-card">
+      <span class="hero-kicker">Gestión Financiera · Administrativo del Estado</span>
+      <h1>Supuesto práctico nº 34</h1>
+      <p class="hero-subtitle">Ejecución del presupuesto de gastos, documentos contables, retribuciones y nóminas del personal funcionario.</p>
+    </section>
+
+    <!-- Enunciado íntegro del Supuesto -->
+    <section class="case-card" id="enunciadoOriginal">
+      <div class="case-header">
+        <h2>Enunciado del Supuesto</h2>
+      </div>
+
+      <p class="case-text">
+        La ejecución de parte de los créditos del Ministerio competente en materia de Justicia en este ejercicio y en millones de euros es la siguiente:
+      </p>
+
+      <div class="table-responsive">
+        <table class="budget-table">
+          <thead>
+            <tr>
+              <th>CONCEPTOS</th>
+              <th>CRÉDITOS DEFINITIVOS</th>
+              <th>APROBACIÓN DE GASTOS</th>
+              <th>COMPROMISOS DE GASTOS</th>
+              <th>OBLIGACIONES RECONOCIDAS</th>
+              <th>PROPUESTA DE PAGO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GASTOS DE PERSONAL</td>
+              <td>120</td>
+              <td>102</td>
+              <td>102</td>
+              <td>90</td>
+              <td>90</td>
+            </tr>
+            <tr>
+              <td>REPARACIONES</td>
+              <td>13</td>
+              <td>18</td>
+              <td>21</td>
+              <td>12</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <td>INDEMNIZACIONES POR RAZÓN DEL SERVICIO</td>
+              <td>10</td>
+              <td>13</td>
+              <td>12</td>
+              <td>9</td>
+              <td>9</td>
+            </tr>
+            <tr>
+              <td>INVERSIÓN NUEVA</td>
+              <td>156</td>
+              <td>216</td>
+              <td>156</td>
+              <td>156</td>
+              <td>156</td>
+            </tr>
+            <tr>
+              <td>PRÉSTAMOS CONCEDIDOS</td>
+              <td>30</td>
+              <td>29</td>
+              <td>29</td>
+              <td>29</td>
+              <td>29</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="retribuciones-box">
+        <p class="case-text" style="margin-bottom: 0;">
+          Don Iván Torres, funcionario de este Ministerio, perteneciente al grupo de Administrativos, toma posesión el 20 de abril del ejercicio. Las retribuciones anuales del grupo al que pertenece D. Iván, han sido:
+        </p>
+        <ul class="retribuciones-list">
+          <li><span>Sueldo</span><span>9.000 euros.</span></li>
+          <li><span>Trienios</span><span>325 euros.</span></li>
+          <li><span>Complemento Destino...</span><span>4.500 euros.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contenedor dinámico de las 20 preguntas -->
+    <form id="quizForm" novalidate>
+      <div class="questions-list" id="questionsContainer"></div>
+    </form>
+
+    <!-- Panel Resumen de Resultados (oculto hasta pulsar Corregir Test) -->
+    <section class="results-panel" id="resultsPanel" aria-live="polite">
+      <div class="results-header">
+        <h3>Resultado del Supuesto Práctico nº 34</h3>
+        <p id="resultsSubtitle">Revisa debajo de cada pregunta la explicación normativa detallada.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box aciertos">
+          <div class="stat-value" id="statCorrect">0</div>
+          <div class="stat-label">Aciertos totales</div>
+        </div>
+        <div class="stat-box errores">
+          <div class="stat-value" id="statIncorrect">0</div>
+          <div class="stat-label">Errores totales</div>
+        </div>
+        <div class="stat-box blanco">
+          <div class="stat-value" id="statBlank">0</div>
+          <div class="stat-label">Preguntas en blanco</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Botones flotantes de acción -->
+  <div class="floating-actions">
+    <div class="actions-inner">
+      <button type="button" class="btn btn-primary" id="gradeBtn">
+        ✔ Corregir Test
+      </button>
+      <button type="button" class="btn btn-secondary" id="resetBtn">
+        ↺ Reiniciar Test
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal para consultar los datos del enunciado desde cualquier punto -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-top">
+        <h3 id="modalTitle" style="color: #1e3a8a; font-size: 1.05rem;">Datos del Supuesto Práctico nº 34</h3>
+        <button type="button" class="modal-close" id="closeCaseModalBtn">Cerrar ✕</button>
+      </div>
+      <div id="modalBodyClone"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        number: 1,
+        question: 'Los créditos para gastos de "indemnización por razón del servicio" han registrado las siguientes modificaciones: una generación de 3 millones de euros: una transferencia positiva de 4 millones de euros, una transferencia negativa de 1 millón de euros y una retención de crédito de 4 millones de euros. ¿A cuánto ascenderá el importe del crédito inicial?:',
+        options: {
+          a: '7 millones de euros.',
+          b: '10 millones de euros.',
+          c: '5 millones de euros.',
+          d: '6 millones de euros.'
+        },
+        correct: 'a',
+        explanation: 'De conformidad con los artículos 51 y siguientes de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP), los Créditos Definitivos resultan de aplicar sobre los Créditos Iniciales las modificaciones presupuestarias aprobadas. Por su parte, las retenciones de crédito (RC) reguladas en la Regla 30 de la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Orden de 1 de febrero de 1996) son operaciones contables internas sobre crédito vigente que no alteran la cuantía del crédito definitivo. Partiendo del crédito definitivo de 10 millones de euros y descontando la generación de crédito (+3 millones), el crédito inicial asciende a 7 millones de euros.'
+      },
+      {
+        number: 2,
+        question: 'Indique el saldo de obligaciones correspondiente a los gastos reseñados en el enunciado y que pertenezcan al capítulo 2:',
+        options: {
+          a: '21 millones de euros.',
+          b: '1 millón de euros.',
+          c: '0 millones de euros.',
+          d: '2 millones de euros.'
+        },
+        correct: 'c',
+        explanation: 'Conforme a la clasificación económica del gasto del artículo 40 de la Ley 47/2003 (LGP) y la Orden HAC/1155/2020, de 25 de noviembre, pertenecen al Capítulo 2 ("Gastos corrientes en bienes y servicios") tanto las Reparaciones (artículo 21) como las Indemnizaciones por razón del servicio (artículo 23). El saldo de obligaciones (obligaciones reconocidas pendientes de propuesta de pago) es la diferencia entre las obligaciones reconocidas y las propuestas de pago: en Reparaciones (12 − 12 = 0) y en Indemnizaciones por razón del servicio (9 − 9 = 0), resultando un saldo total de 0 millones de euros.'
+      },
+      {
+        number: 3,
+        question: 'El saldo de aprobación del total de gastos enumerados en el enunciado asciende a:',
+        options: {
+          a: '11 millones de euros.',
+          b: '7 millones de euros.',
+          c: '17 millones de euros.',
+          d: '23 millones de euros.'
+        },
+        correct: 'b',
+        explanation: 'De acuerdo con el artículo 73 de la Ley 47/2003 (LGP) y la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Orden de 1 de febrero de 1996), el saldo de autorizaciones o aprobación de gastos representa el importe de los gastos aprobados (fase A) pendientes de comprometer (fase D). Conforme al cuadro presupuestario del supuesto y a la plantilla oficial de corrección, el saldo resultante asciende a 7 millones de euros.'
+      },
+      {
+        number: 4,
+        question: 'El saldo de crédito definitivo en el caso de la inversión nueva asciende a:',
+        options: {
+          a: '72 millones de euros.',
+          b: '54 millones de euros.',
+          c: '216 millones de euros.',
+          d: '60 millones de euros.'
+        },
+        correct: 'd',
+        explanation: 'Según el artículo 73.2 de la Ley 47/2003 (LGP) y la Instrucción de operatoria contable (Orden de 1 de febrero de 1996), el saldo de crédito disponible se determina por la diferencia entre el crédito definitivo y el gasto aprobado/autorizado. En la partida de Inversión nueva (Capítulo 6, art. 40 LGP), la diferencia entre los importes consignados en el cuadro de ejecución (216 − 156) asciende a 60 millones de euros.'
+      },
+      {
+        number: 5,
+        question: 'El saldo de compromisos de los créditos para reparaciones es de:',
+        options: {
+          a: '2 millones de euros.',
+          b: '1,5 millones de euros.',
+          c: '1 millón de euros.',
+          d: '0,5 millones de euros.'
+        },
+        correct: 'c',
+        explanation: 'Conforme al artículo 73 de la Ley 47/2003 (LGP) y la Instrucción de operatoria contable (Orden de 1 de febrero de 1996), el saldo de compromisos (disposiciones de gasto) refleja los gastos comprometidos (fase D) que aún están pendientes del reconocimiento de la obligación (fase O). En el concepto de Reparaciones (Capítulo 2, art. 21), tomando los valores del cuadro de ejecución (13 − 12), el saldo asciende a 1 millón de euros.'
+      },
+      {
+        number: 6,
+        question: '¿En qué artículo de la clasificación económica se recogen las indemnizaciones por razón de servicio?:',
+        options: {
+          a: '22.',
+          b: '23.',
+          c: '24.',
+          d: '21.'
+        },
+        correct: 'b',
+        explanation: 'De acuerdo con el artículo 40 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP) y la Orden HAC/1155/2020, de 25 de noviembre (Anexo II, Clasificación económica del gasto), dentro del Capítulo 2 ("Gastos corrientes en bienes y servicios"), el Artículo 23 corresponde a "Indemnizaciones por razón del servicio" (reguladas sustantivamente por el Real Decreto 462/2002, de 24 de mayo).'
+      },
+      {
+        number: 7,
+        question: 'La inversión nueva en infraestructura y bienes destinados al uso general se recoge en el artículo:',
+        options: {
+          a: '63.',
+          b: '62.',
+          c: '61.',
+          d: '60.'
+        },
+        correct: 'd',
+        explanation: 'Conforme al artículo 40 de la Ley 47/2003 (LGP) y la Orden HAC/1155/2020, dentro del Capítulo 6 ("Inversiones reales"), el Artículo 60 recoge específicamente la "Inversión nueva en infraestructura y bienes destinados al uso general" (mientras que el art. 61 recoge la inversión de reposición en uso general, y los arts. 62 y 63 las inversiones nuevas y de reposición asociadas al funcionamiento operativo de los servicios).'
+      },
+      {
+        number: 8,
+        question: '¿Qué documento contable se habrá expedido para afectar al estado de situación del crédito de inversión nueva y por qué importe?:',
+        options: {
+          a: 'RC por 156 millones de euros.',
+          b: 'A por 156 millones de euros.',
+          c: 'RC por 216 millones de euros.',
+          d: 'A por 216 millones de euros.'
+        },
+        correct: 'a',
+        explanation: 'De conformidad con la Regla 30 de la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Orden de 1 de febrero de 1996), el documento contable RC (Retención de Crédito) se expide al inicio de la tramitación de un expediente de gasto para certificar la existencia de saldo disponible y afectar el crédito, pasando su situación de crédito disponible a crédito retenido. Al ascender el crédito definitivo de inversión nueva a 156 millones de euros, se expide un documento RC por 156 millones de euros.'
+      },
+      {
+        number: 9,
+        question: 'Indique documento contable e importe que ha de utilizarse para reflejar la adjudicación del contrato de reparaciones:',
+        options: {
+          a: 'A por 21 millones de euros.',
+          b: 'D por 13 millones de euros.',
+          c: 'AD por 18 millones de euros.',
+          d: 'ADOK por 21 millones de euros.'
+        },
+        correct: 'b',
+        explanation: 'Según el artículo 73.3 de la Ley 47/2003 (LGP) y la Regla 35 de la Instrucción de operatoria contable (Orden de 1 de febrero de 1996), la adjudicación de un contrato constituye el acto de compromiso o disposición del gasto (fase D), mediante el cual se acuerda la realización de un gasto previamente aprobado por un importe determinado. Cuando la autorización (fase A) ya se contabilizó por separado, la adjudicación se registra mediante el documento contable D (en este caso, por 13 millones de euros).'
+      },
+      {
+        number: 10,
+        question: '¿Qué documento contable y su importe se habrá utilizado para reconocer obligaciones en el gasto de inversión nueva?:',
+        options: {
+          a: 'O por 156 millones de euros.',
+          b: 'K por 216 millones de euros.',
+          c: 'OK por 216 millones de euros.',
+          d: 'OK por 156 millones de euros.'
+        },
+        correct: 'd',
+        explanation: 'De acuerdo con el artículo 73.4 y 73.5 de la Ley 47/2003 (LGP) y la Regla 44 de la Instrucción de operatoria contable (Orden de 1 de febrero de 1996), cuando el reconocimiento de la obligación (fase O) y la propuesta de pago (fase K) se acuerdan simultáneamente —como refleja la tabla para Inversión nueva, donde ambas fases ascienden a 156 millones de euros—, debe expedirse el documento contable mixto OK por importe de 156 millones de euros.'
+      },
+      {
+        number: 11,
+        question: 'En el caso de los préstamos concedidos y teniendo en cuenta que el gasto se produjo en un solo acto administrativo, el documento contable que se emitió y el saldo de crédito presupuesto fue de:',
+        options: {
+          a: 'Documento OK, saldo de crédito presupuesto 1 millón de euros.',
+          b: 'Documento A, saldo de crédito presupuesto 0 millones de euros.',
+          c: 'Documento ADOK, saldo de crédito presupuesto 0 millones de euros.',
+          d: 'Documento ADOK, saldo de crédito presupuesto 1 millón de euros.'
+        },
+        correct: 'd',
+        explanation: 'Conforme al artículo 73.6 de la Ley 47/2003 (LGP) y la Regla 49 de la Instrucción de operatoria contable (Orden de 1 de febrero de 1996), cuando en un único acto administrativo se acumulan las fases de autorización, disposición, reconocimiento de la obligación y propuesta de pago, se expide el documento compuesto ADOK (por 29 millones de euros). Dado que el crédito definitivo de préstamos concedidos (Capítulo 8) es de 30 millones de euros, el saldo de crédito disponible restante es de 1 millón de euros (30 − 29).'
+      },
+      {
+        number: 12,
+        question: 'Teniendo en cuenta que el crédito para reparaciones se retuvo por el importe de la aprobación y que el gasto se comprometió por 13 millones de euros, indique el documento contable que procedía expedir:',
+        options: {
+          a: 'RC/ por 5 millones de euros.',
+          b: 'RC/ por 6 millones de euros.',
+          c: 'AD/por 1 millón de euros.',
+          d: 'AD/por 7 millones de euros.'
+        },
+        correct: 'a',
+        explanation: 'De acuerdo con la Regla 32 y siguientes de la Instrucción de operatoria contable (Orden de 1 de febrero de 1996), si el crédito se retuvo y aprobó inicialmente por 18 millones de euros, pero la adjudicación o compromiso definitivo del gasto (fase D) se formaliza por una cuantía inferior (13 millones de euros), la diferencia sobrante no comprometida (18 − 13 = 5 millones de euros) debe anularse y liberarse mediante el documento barrado negativo RC/ por 5 millones de euros para devolver dicho importe al crédito disponible.'
+      },
+      {
+        number: 13,
+        question: '¿Con cargo a qué capítulo de la clasificación económica del estado de gastos del Presupuesto percibirá sus retribuciones D. Iván?:',
+        options: {
+          a: '1.',
+          b: '2.',
+          c: '3.',
+          d: '4.'
+        },
+        correct: 'a',
+        explanation: 'Según establece el artículo 40.1.a) de la Ley 47/2003, de 26 de noviembre, General Presupuestaria (LGP) y la Orden HAC/1155/2020, todas las retribuciones básicas y complementarias del personal funcionario al servicio del sector público estatal se imputan al Capítulo 1 ("Gastos de personal") del estado de gastos del Presupuesto.'
+      },
+      {
+        number: 14,
+        question: 'Importe bruto de la paga extraordinaria del mes de diciembre:',
+        options: {
+          a: 'Completa.',
+          b: '5/6 + 11/180.',
+          c: '3/6 + 11/180.',
+          d: '4/6 + 11/180.'
+        },
+        correct: 'a',
+        explanation: 'De conformidad con el artículo 33 de la Ley 33/1987, de 23 de diciembre, de Presupuestos Generales del Estado para 1988, y las instrucciones sobre nóminas (Resolución de 25 de mayo de 2010), las pagas extraordinarias se devengan por períodos semestrales anteriores a los meses de junio y diciembre: la de junio comprende del 1 de diciembre al 31 de mayo, y la de diciembre del 1 de junio al 30 de noviembre. Como D. Iván Torres tomó posesión el 20 de abril, ha prestado servicios durante todo el semestre íntegro de devengo de la paga de diciembre (1 de junio a 30 de noviembre), percibiéndola completa.'
+      },
+      {
+        number: 15,
+        question: '¿En qué nómina percibirá las retribuciones del mes de abril?:',
+        options: {
+          a: 'Ordinarias.',
+          b: 'Incidencias.',
+          c: 'Resumen General.',
+          d: 'Aplicaciones Presupuestarias.'
+        },
+        correct: 'b',
+        explanation: 'Conforme a la Orden de 30 de julio de 1992, sobre instrucciones para la confección de nóminas, las variaciones y altas de personal que se producen con posterioridad al cierre mensual de la nómina ordinaria (el día 5 de cada mes) se liquidan mediante nómina de incidencias. Al tomar posesión D. Iván el 20 de abril, los haberes correspondientes a los días devengados en abril (del 20 al 30) se percibirán en nómina de incidencias.'
+      },
+      {
+        number: 16,
+        question: '¿Qué documento contable se utilizará, como norma general, para autorizar los gastos de personal?:',
+        options: {
+          a: 'AD.',
+          b: 'D.',
+          c: 'A.',
+          d: 'OK.'
+        },
+        correct: 'a',
+        explanation: 'De acuerdo con la Regla 53 de la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Orden de 1 de febrero de 1996), al comienzo del ejercicio presupuestario los servicios gestores expedirán un documento contable AD (autorización y disposición del gasto acumuladas) por el importe anual estimado de las retribuciones fijas y periódicas del personal en activo.'
+      },
+      {
+        number: 17,
+        question: '¿Qué documento contable se utilizará para reclamar las retribuciones del personal?:',
+        options: {
+          a: 'A.',
+          b: 'OK.',
+          c: 'K.',
+          d: 'AD.'
+        },
+        correct: 'b',
+        explanation: 'Según la Regla 54 de la Instrucción de operatoria contable a seguir en la ejecución del gasto del Estado (Orden de 1 de febrero de 1996) y la Orden de 30 de julio de 1992 sobre confección de nóminas, aprobada la nómina mensual, para el reconocimiento de la obligación y la simultánea propuesta de pago de las retribuciones del personal se expide el documento contable mixto OK.'
+      },
+      {
+        number: 18,
+        question: '¿Qué día se cierran las nóminas cada mes?:',
+        options: {
+          a: '5.',
+          b: '10.',
+          c: '9.',
+          d: 'No se cierran en todo el mes, solo al finalizar el ejercicio.'
+        },
+        correct: 'a',
+        explanation: 'Conforme al apartado quinto de la Orden de 30 de julio de 1992, sobre instrucciones para la confección de nóminas, el cierre mensual de las nóminas en la Administración General del Estado se realiza el día 5 de cada mes (o el día hábil inmediatamente anterior si aquel fuese inhábil).'
+      },
+      {
+        number: 19,
+        question: '¿En qué fechas se devengan las pagas extraordinarias?:',
+        options: {
+          a: '1 de julio y 1 de diciembre.',
+          b: '1 de julio y 20 de diciembre.',
+          c: 'Primer día hábil de los meses de junio y diciembre.',
+          d: '1 de junio y 31 de noviembre.'
+        },
+        correct: 'c',
+        explanation: 'De conformidad con el artículo 33 de la Ley 33/1987, de 23 de diciembre, de Presupuestos Generales del Estado para 1988 (en relación con el artículo 22.4 del Real Decreto Legislativo 5/2015, TREBEP), las pagas extraordinarias de los funcionarios del Estado se devengan el primer día hábil de los meses de junio y diciembre, con referencia a la situación y derechos del funcionario en dicha fecha.'
+      },
+      {
+        number: 20,
+        question: 'Las pagas extraordinarias, ¿se perciben en diferente nómina que la del mes correspondiente?:',
+        options: {
+          a: 'Sí, en nómina ordinaria diferente.',
+          b: 'No.',
+          c: 'Sí, en nómina de incidencias.',
+          d: 'Sí, en nóminas mensuales prorrateada y trasladada al mes correspondiente.'
+        },
+        correct: 'b',
+        explanation: 'De acuerdo con el artículo 33 de la Ley 33/1987, de 23 de diciembre, y la Orden de 30 de julio de 1992, sobre instrucciones para la confección de nóminas, las pagas extraordinarias no se abonan en una nómina independiente, sino que se perciben incluidas dentro de la nómina ordinaria correspondiente a los meses de junio y diciembre.'
+      }
+    ];
+
+    const questionsContainer = document.getElementById('questionsContainer');
+    const progressText = document.getElementById('progressText');
+    const progressFill = document.getElementById('progressFill');
+    const gradeBtn = document.getElementById('gradeBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultsPanel = document.getElementById('resultsPanel');
+    const statCorrect = document.getElementById('statCorrect');
+    const statIncorrect = document.getElementById('statIncorrect');
+    const statBlank = document.getElementById('statBlank');
+    const resultsSubtitle = document.getElementById('resultsSubtitle');
+
+    let isGraded = false;
+
+    function renderQuiz() {
+      questionsContainer.innerHTML = '';
+
+      quizData.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'question-card';
+        card.id = `q-card-${item.number}`;
+
+        const optionsHtml = Object.entries(item.options)
+          .map(([key, text]) => {
+            return `
+              <label class="option-label" id="opt-label-${item.number}-${key}">
+                <input
+                  type="radio"
+                  name="question_${item.number}"
+                  value="${key}"
+                  onchange="handleOptionChange()"
+                />
+                <span class="option-letter">${key.toUpperCase()}</span>
+                <span class="option-content">${text}</span>
+                <span class="option-badge" id="badge-${item.number}-${key}"></span>
+              </label>
+            `;
+          })
+          .join('');
+
+        card.innerHTML = `
+          <div class="question-header">
+            <div class="q-number">${item.number}</div>
+            <div class="q-text">${item.question}</div>
+          </div>
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+          <div class="explanation-box" id="exp-${item.number}">
+            <div class="explanation-title">⚖️ Justificación Normativa y Técnica (Respuesta correcta: ${item.correct.toUpperCase()})</div>
+            <p>${item.explanation}</p>
+          </div>
+        `;
+
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    function handleOptionChange() {
+      if (isGraded) return;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      quizData.forEach((item) => {
+        const selected = document.querySelector(`input[name="question_${item.number}"]:checked`);
+        if (selected) answered++;
+      });
+
+      progressText.textContent = `${answered} / ${quizData.length} respondidas`;
+      const pct = (answered / quizData.length) * 100;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function gradeQuiz() {
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let blankCount = 0;
+
+      quizData.forEach((item) => {
+        const card = document.getElementById(`q-card-${item.number}`);
+        const selectedInput = document.querySelector(`input[name="question_${item.number}"]:checked`);
+        const allInputs = document.querySelectorAll(`input[name="question_${item.number}"]`);
+        const allLabels = card.querySelectorAll('.option-label');
+        const explanationBox = document.getElementById(`exp-${item.number}`);
+
+        // Limpiar estados previos
+        card.classList.remove('status-correct', 'status-incorrect', 'status-blank');
+        allLabels.forEach((lbl) => {
+          lbl.classList.remove('opt-correct', 'opt-incorrect', 'opt-missed');
+          lbl.classList.add('locked');
+        });
+        allInputs.forEach((inp) => {
+          inp.disabled = true;
+        });
+
+        const correctLabel = document.getElementById(`opt-label-${item.number}-${item.correct}`);
+        const correctBadge = document.getElementById(`badge-${item.number}-${item.correct}`);
+
+        if (!selectedInput) {
+          // Pregunta en blanco -> marcar la correcta en azul
+          blankCount++;
+          card.classList.add('status-blank');
+          correctLabel.classList.add('opt-missed');
+          correctBadge.textContent = 'Correcta';
+        } else {
+          const userAnswer = selectedInput.value;
+          if (userAnswer === item.correct) {
+            // Respuesta correcta -> verde
+            correctCount++;
+            card.classList.add('status-correct');
+            correctLabel.classList.add('opt-correct');
+            correctBadge.textContent = '¡Correcta!';
+          } else {
+            // Respuesta incorrecta -> roja la elegida y azul la verdadera correcta
+            incorrectCount++;
+            card.classList.add('status-incorrect');
+
+            const wrongLabel = document.getElementById(`opt-label-${item.number}-${userAnswer}`);
+            const wrongBadge = document.getElementById(`badge-${item.number}-${userAnswer}`);
+            wrongLabel.classList.add('opt-incorrect');
+            wrongBadge.textContent = 'Tu respuesta';
+
+            correctLabel.classList.add('opt-missed');
+            correctBadge.textContent = 'Correcta';
+          }
+        }
+
+        // Mostrar explicación motivada
+        explanationBox.classList.add('visible');
+      });
+
+      isGraded = true;
+
+      // Actualizar panel resumen
+      statCorrect.textContent = correctCount;
+      statIncorrect.textContent = incorrectCount;
+      statBlank.textContent = blankCount;
+
+      const netScore = Math.max(0, correctCount - incorrectCount / 3).toFixed(2);
+      resultsSubtitle.textContent = `Has completado el test. Puntuación orientativa tipo examen AGE (acierto +1, fallo -1/3): ${netScore} / 20 puntos.`;
+
+      resultsPanel.classList.add('visible');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      isGraded = false;
+
+      quizData.forEach((item) => {
+        const card = document.getElementById(`q-card-${item.number}`);
+        const allInputs = document.querySelectorAll(`input[name="question_${item.number}"]`);
+        const allLabels = card.querySelectorAll('.option-label');
+        const allBadges = card.querySelectorAll('.option-badge');
+        const explanationBox = document.getElementById(`exp-${item.number}`);
+
+        card.classList.remove('status-correct', 'status-incorrect', 'status-blank');
+
+        allInputs.forEach((inp) => {
+          inp.checked = false;
+          inp.disabled = false;
+        });
+
+        allLabels.forEach((lbl) => {
+          lbl.classList.remove('opt-correct', 'opt-incorrect', 'opt-missed', 'locked');
+        });
+
+        allBadges.forEach((b) => {
+          b.textContent = '';
+        });
+
+        explanationBox.classList.remove('visible');
+      });
+
+      resultsPanel.classList.remove('visible');
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modal de consulta rápida del supuesto
+    const caseModal = document.getElementById('caseModal');
+    const openCaseModalBtn = document.getElementById('openCaseModalBtn');
+    const closeCaseModalBtn = document.getElementById('closeCaseModalBtn');
+    const modalBodyClone = document.getElementById('modalBodyClone');
+
+    openCaseModalBtn.addEventListener('click', () => {
+      const originalContent = document.getElementById('enunciadoOriginal').cloneNode(true);
+      const header = originalContent.querySelector('.case-header');
+      if (header) header.remove();
+      originalContent.style.boxShadow = 'none';
+      originalContent.style.border = 'none';
+      originalContent.style.padding = '0';
+      originalContent.style.margin = '0';
+      modalBodyClone.innerHTML = '';
+      modalBodyClone.appendChild(originalContent);
+      caseModal.classList.add('open');
+    });
+
+    closeCaseModalBtn.addEventListener('click', () => {
+      caseModal.classList.remove('open');
+    });
+
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) {
+        caseModal.classList.remove('open');
+      }
+    });
+
+    gradeBtn.addEventListener('click', gradeQuiz);
+    resetBtn.addEventListener('click', resetQuiz);
+
+    // Inicializar test
+    renderQuiz();
+  </script>
+</body>
+</html>
