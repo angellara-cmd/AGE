@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supuesto Práctico Nº 29 · Gestión de Personal (AGE C1)</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+
+      /* Feedback Colors */
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --correct-badge: #10b981;
+
+      --incorrect-bg: #fef2f2;
+      --incorrect-border: #ef4444;
+      --incorrect-text: #991b1b;
+      --incorrect-badge: #ef4444;
+
+      --solution-bg: #eff6ff;
+      --solution-border: #3b82f6;
+      --solution-text: #1e40af;
+      --solution-badge: #3b82f6;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 100px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Progress Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      flex-shrink: 0;
+    }
+
+    .progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .btn-case-toggle {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-case-toggle:hover {
+      background: #dbeafe;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* Case Statement Card */
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .case-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .case-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .case-body p {
+      font-size: 0.95rem;
+      color: #334155;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    .case-body p:last-child {
+      margin-bottom: 0;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Results Panel */
+    .results-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 2px solid var(--primary-light);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      margin-top: 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    .results-panel.visible {
+      display: block;
+    }
+
+    .results-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .results-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .results-header p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .stat-box.hits {
+      background: var(--correct-bg);
+      border-color: #a7f3d0;
+      color: var(--correct-text);
+    }
+
+    .stat-box.errors {
+      background: var(--incorrect-bg);
+      border-color: #fecaca;
+      color: var(--incorrect-text);
+    }
+
+    .stat-box.blank {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .score-summary-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .score-summary-bar strong {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .question-card.card-correct {
+      border-color: var(--correct-border);
+    }
+
+    .question-card.card-incorrect {
+      border-color: var(--incorrect-border);
+    }
+
+    .question-card.card-blank {
+      border-color: var(--solution-border);
+    }
+
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .question-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .status-tag {
+      display: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-tag.show {
+      display: inline-block;
+    }
+
+    .status-tag.correct {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid var(--correct-border);
+    }
+
+    .status-tag.incorrect {
+      background: var(--incorrect-bg);
+      color: var(--incorrect-text);
+      border: 1px solid var(--incorrect-border);
+    }
+
+    .status-tag.blank {
+      background: var(--solution-bg);
+      color: var(--solution-text);
+      border: 1px solid var(--solution-border);
+    }
+
+    /* Options */
+    .options-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary-light);
+      background: #f1f5f9;
+    }
+
+    .option-label input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #94a3b8;
+      border-radius: 50%;
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      transition: all 0.18s ease;
+      background: #ffffff;
+    }
+
+    .option-label input[type="radio"]::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.15s ease-in-out;
+      background-color: var(--primary);
+    }
+
+    .option-label input[type="radio"]:checked {
+      border-color: var(--primary);
+    }
+
+    .option-label input[type="radio"]:checked::before {
+      transform: scale(1);
+    }
+
+    .option-label.selected:not(.opt-correct):not(.opt-incorrect):not(.opt-solution) {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .option-letter {
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 20px;
+      font-size: 0.95rem;
+    }
+
+    .option-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    /* Graded States for Options */
+    .option-label.disabled {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* User picked CORRECT -> Green */
+    .option-label.opt-correct {
+      background: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      font-weight: 600;
+    }
+    .option-label.opt-correct .option-letter,
+    .option-label.opt-correct .option-text {
+      color: var(--correct-text) !important;
+    }
+    .option-label.opt-correct input[type="radio"] {
+      border-color: var(--correct-badge) !important;
+    }
+    .option-label.opt-correct input[type="radio"]::before {
+      background-color: var(--correct-badge) !important;
+    }
+
+    /* User picked INCORRECT -> Red */
+    .option-label.opt-incorrect {
+      background: var(--incorrect-bg) !important;
+      border-color: var(--incorrect-border) !important;
+      color: var(--incorrect-text) !important;
+      font-weight: 600;
+    }
+    .option-label.opt-incorrect .option-letter,
+    .option-label.opt-incorrect .option-text {
+      color: var(--incorrect-text) !important;
+    }
+    .option-label.opt-incorrect input[type="radio"] {
+      border-color: var(--incorrect-badge) !important;
+    }
+    .option-label.opt-incorrect input[type="radio"]::before {
+      background-color: var(--incorrect-badge) !important;
+    }
+
+    /* Correct answer revealed when missed or blank -> Blue */
+    .option-label.opt-solution {
+      background: var(--solution-bg) !important;
+      border-color: var(--solution-border) !important;
+      color: var(--solution-text) !important;
+      font-weight: 600;
+    }
+    .option-label.opt-solution .option-letter,
+    .option-label.opt-solution .option-text {
+      color: var(--solution-text) !important;
+    }
+
+    .opt-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .opt-pill.green {
+      background: var(--correct-badge);
+      color: #ffffff;
+    }
+    .opt-pill.red {
+      background: var(--incorrect-badge);
+      color: #ffffff;
+    }
+    .opt-pill.blue {
+      background: var(--solution-badge);
+      color: #ffffff;
+    }
+
+    /* Motivated Explanation Block */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px 18px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary-light);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.91rem;
+      color: #334155;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-title {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Floating Action Bar */
+    .floating-actions {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: calc(100vw - 24px);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.48);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Quick Modal for Case Text on Mobile/Scroll */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .modal-body p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 22px 18px;
+      }
+      .case-card, .question-card {
+        padding: 18px 16px;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .stat-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 18px;
+        text-align: left;
+      }
+      .stat-number {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+        order: 2;
+      }
+      .floating-actions {
+        width: calc(100vw - 24px);
+        justify-content: space-between;
+        padding: 8px 10px;
+      }
+      .btn {
+        flex: 1;
+        padding: 11px 14px;
+        font-size: 0.88rem;
+      }
+      .brand-pill span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-pill">
+        <div class="brand-dot"></div>
+        <span>AGE C1 · Supuesto 29</span>
+      </div>
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0 / 20</span>
+      </div>
+      <button type="button" class="btn-case-toggle" id="openModalBtn">Ver Supuesto</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="badge">Administración General del Estado</span>
+        <span class="badge">Subgrupo C1</span>
+        <span class="badge">Gestión de Personal</span>
+      </div>
+      <h1>Supuesto Práctico Nº 29</h1>
+      <p>Test autoevaluable interactivo · 20 preguntas tipo examen con corrección motivada y normativa aplicable.</p>
+    </section>
+
+    <!-- Case Statement -->
+    <section class="case-card" id="caseSection">
+      <div class="case-header">
+        <div class="case-title">
+          <span>📋 Planteamiento del Supuesto Práctico nº 29</span>
+        </div>
+      </div>
+      <div class="case-body" id="caseTextSource">
+        <p>Antonio Romero ha desempeñado durante tres años un puesto de trabajo como funcionario interino en el Ministerio de Educación, Formación Profesional y Deportes, en el Cuerpo de Auxiliares, Grupo C, Subgrupo C2, de Administración General del Estado.</p>
+        <p>Con fecha 7 de marzo de 2023 se publica, por el procedimiento de tramitación de urgencia, la Resolución de 26 de febrero, de la Secretaría de Estado competente en materia de Función Pública, por la que se convocan pruebas selectivas para ingreso en el Cuerpo de Administrativos, Grupo C, Subgrupo C1, de Administración General del Estado, presentando su solicitud de participación por el turno de promoción interna.</p>
+        <p>Por Resolución de 21 de mayo de 2023, del Director General de Función Pública, publicada en el Boletín Oficial del Estado el día 25 de mayo, se aprueban las relaciones definitivas de admitidos y excluidos a dicho proceso selectivo, figurando don Antonio excluido por no firmar su solicitud.</p>
+        <p>Con fecha 10 de octubre presenta, dentro de plazo, solicitud de admisión a las pruebas selectivas para ingreso en el Cuerpo de Técnicos de Gestión de Administración General, Grupo A, Subgrupo A2, de la Administración General del Estado por el turno libre, superando el proceso selectivo y obteniendo destino en el Servicio de Contratación del Ministerio del Interior, con efectos de toma posesión en el puesto de trabajo desde el 12 de junio de 2024.</p>
+        <p>El 18 de noviembre de 2024 es nombrado en comisión de servicios de carácter voluntario en un puesto de trabajo, nivel complemento de destino 22, del Ministerio de Defensa, participando simultáneamente en una convocatoria para provisión de puestos de trabajo por el sistema de concurso de méritos en el Ministerio competente en materia de Justicia.</p>
+        <p>Asimismo, el 15 de marzo de 2025 participa en la convocatoria para la provisión de un puesto de trabajo por el sistema de libre designación, nivel complemento de destino 26, en el Ministerio de la Presidencia, Justicia y Relaciones con las Cortes obteniendo destino definitivo en el mismo, en el Servicio de Subvenciones. Toma posesión en el puesto de trabajo el 22 de mayo de 2025 y desde el 5 de septiembre del mismo año, forma parte como vocal de la Comisión de Valoración en dicho Ministerio.</p>
+        <p>Durante el desempeño de su nuevo puesto de trabajo es nombrado vocal de un Tribunal de pruebas selectivas para ingreso en el Cuerpo de Auxiliares de Administración General, grupo C, Subgrupo C2, de la Administración General del Estado.</p>
+        <p>En relación con el supuesto se plantean las siguientes cuestiones:</p>
+      </div>
+    </section>
+
+    <!-- Questions Container -->
+    <form id="quizForm" class="questions-list" onsubmit="return false;"></form>
+
+    <!-- Results Summary Panel -->
+    <section class="results-panel" id="resultsPanel" aria-live="polite">
+      <div class="results-header">
+        <h2>Resultados del Supuesto Práctico Nº 29</h2>
+        <p>Revisa cada pregunta para consultar la respuesta válida y su fundamentación jurídica.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box hits">
+          <div class="stat-number" id="resCorrect">0</div>
+          <div class="stat-label">Aciertos totales</div>
+        </div>
+        <div class="stat-box errors">
+          <div class="stat-number" id="resIncorrect">0</div>
+          <div class="stat-label">Errores totales</div>
+        </div>
+        <div class="stat-box blank">
+          <div class="stat-number" id="resBlank">0</div>
+          <div class="stat-label">Preguntas en blanco</div>
+        </div>
+      </div>
+      <div class="score-summary-bar">
+        <span>Porcentaje de acierto: <strong id="resPercent">0%</strong></span>
+        <span>Nota neta (fórmula AGE 1/3): <strong id="resNetScore">0,00 / 10</strong></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Action Buttons -->
+  <div class="floating-actions">
+    <button type="button" class="btn btn-primary" id="gradeBtn">✔ Corregir Test</button>
+    <button type="button" class="btn btn-secondary" id="resetBtn">↺ Reiniciar Test</button>
+  </div>
+
+  <!-- Modal for Consulting Case Text Anytime -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Enunciado · Supuesto Práctico Nº 29</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body" id="modalCaseBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        num: 1,
+        question: "Al utilizarse en la convocatoria de pruebas selectivas para el ingreso en el Cuerpo de Administrativo, Grupo C, Subgrupo C1, de Administración General del Estado, el procedimiento de tramitación de urgencia, el plazo de presentación de instancias:",
+        options: [
+          "El plazo de presentación de instancias es de 20 días hábiles desde el día siguiente a la publicación de la convocatoria, pero este plazo se reduce a la mitad al tramitarse por el procedimiento de urgencia.",
+          "El plazo de presentación de instancias es de 20 días hábiles a contar desde el día de la publicación de la convocatoria, y este plazo no se puede reducir.",
+          "El plazo de presentación de instancias es de 20 días hábiles a contar desde el día siguiente a la publicación de la convocatoria, ya que los plazos de presentación de solicitudes no se pueden reducir.",
+          "El plazo de presentación de instancias es de 20 días naturales desde el día siguiente a la publicación de la convocatoria, pero este plazo se reduce a la mitad al tramitarse por el procedimiento de urgencia."
+        ],
+        correct: 2, // c)
+        explanation: "Conforme al artículo 16 del Real Decreto 364/1995, de 10 de marzo (Reglamento General de Ingreso y Provisión), el plazo de presentación de solicitudes en los procesos selectivos de la AGE es de 20 días hábiles contados a partir del día siguiente al de la publicación de la convocatoria en el BOE (art. 30.2 de la Ley 39/2015). Aunque se acuerde la tramitación de urgencia, el artículo 33.1 de la Ley 39/2015 establece que se reducirán a la mitad los plazos del procedimiento ordinario, salvo los relativos a la presentación de solicitudes y recursos."
+      },
+      {
+        num: 2,
+        question: "¿Mediante qué turno puede Antonio acceder al Cuerpo de Administrativos, Grupo C, Subgrupo C1, de Administración General?:",
+        options: [
+          "Exclusivamente por el turno libre, ya que el tiempo que trabajó como funcionario interino no le computa para acceder por promoción interna.",
+          "Podrá acceder por promoción interna pero previamente deberá solicitar el reconocimiento de los servicios previos al amparo de lo establecido por la Ley 70/1978, de 26 de diciembre.",
+          "Podrá optar entre uno y otro, según le convenga.",
+          "Podrá acceder por promoción interna sin que tenga que solicitar el reconocimiento de los servicios previos, ya que dicho reconocimiento se efectúa de oficio."
+        ],
+        correct: 0, // a)
+        explanation: "De acuerdo con el artículo 18.2 del Real Decreto Legislativo 5/2015 (TREBEP) y el artículo 76 del Real Decreto 364/1995, la promoción interna está reservada a funcionarios de carrera que posean los requisitos exigidos y tengan una antigüedad de, al menos, dos años de servicio activo en el inferior Subgrupo o Grupo de clasificación profesional. El tiempo prestado como funcionario interino, aunque pueda reconocerse a efectos de trienios conforme a la Ley 70/1978, no computa para participar por promoción interna."
+      },
+      {
+        num: 3,
+        question: "Publicadas las relaciones provisionales de admitidos y excluidos a las pruebas selectivas para ingreso en el Cuerpo de Administrativos, Grupo C, Subgrupo C1, de Administración General del Estado, y dentro del plazo de subsanación, se presenta ante la Administración un hermano del interesado al objeto de subsanar el defecto de falta de firma de la solicitud. ¿Podrá subsanar su hermano este defecto o necesitará acreditar que actúa en representación del interesado?:",
+        options: [
+          "Al tener parentesco de consanguinidad hasta el segundo grado se presume que ostenta la representación de su hermano.",
+          "Para proceder a la subsanación deberá acreditar la representación por cualquier medio válido en derecho que deje constancia fidedigna.",
+          "Deberá actuar en representación del interesado un abogado o procurador.",
+          "Para proceder a la subsanación no es necesario acreditar la representación en ningún caso."
+        ],
+        correct: 1, // b)
+        explanation: "Según el artículo 5.3 de la Ley 39/2015, de 1 de octubre (LPACAP), para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos en nombre de otra persona, deberá acreditarse la representación (sin que exista presunción por parentesco). Dicha representación podrá acreditarse mediante cualquier medio válido en Derecho que deje constancia fidedigna de su existencia (art. 5.4 LPACAP)."
+      },
+      {
+        num: 4,
+        question: "Si Antonio fuera extranjero, ¿podría ingresar en la Función Pública de la Administración General del Estado?:",
+        options: [
+          "Sí podría, con independencia de la nacionalidad, si se encuentra legalmente en España.",
+          "Sí podría, si es un nacional de un Estado miembro de la Unión Europea siempre que el puesto no implique directa o indirectamente ejercicio de poder público.",
+          "Sí podría, si es un nacional de un Estado miembro de la Unión Europea o de un país Iberoamericano siempre que el puesto no implique directa o indirectamente ejercicio de poder público.",
+          "Sí podría, si es un nacional de un Estado miembro de la Unión Europea, de un país que pertenezca al Espacio Económico Europeo o de un país Iberoamericano siempre que el puesto implique directa o indirectamente ejercicio de poder público."
+        ],
+        correct: 1, // b)
+        explanation: "El artículo 57.1 del Real Decreto Legislativo 5/2015 (TREBEP) dispone que los nacionales de los Estados miembros de la Unión Europea podrán acceder, como personal funcionario, en igualdad de condiciones que los españoles a los empleos públicos, con excepción de aquellos que directa o indirectamente impliquen una participación en el ejercicio del poder público o en las funciones que tienen por objeto la salvaguardia de los intereses del Estado o de las Administraciones Públicas."
+      },
+      {
+        num: 5,
+        question: "¿Qué tipo de recurso interpondrá el señor Romero contra la Resolución del Director General de la Función Pública por la que se publica su exclusión definitiva de la convocatoria para el Cuerpo de Administrativos, Grupo C, Subgrupo C1, de la Administración General del Estado?:",
+        options: [
+          "Recurso de alzada ante el Ministro.",
+          "Recurso potestativo de reposición o directamente recurso contencioso-administrativo.",
+          "Recurso de alzada ante el titular de la Secretaría de Estado competente en materia de Función Pública.",
+          "Recurso de revisión."
+        ],
+        correct: 1, // b)
+        explanation: "Conforme al artículo 114.2.b) de la Ley 39/2015 (LPACAP), en el ámbito de la Administración General del Estado ponen fin a la vía administrativa los actos administrativos de los órganos con nivel de Director General o superior en relación con las competencias que tengan atribuidas en materia de personal. Al agotar la vía administrativa, procede el recurso potestativo de reposición ante el mismo órgano o directamente el recurso contencioso-administrativo (art. 123.1 LPACAP)."
+      },
+      {
+        num: 6,
+        question: "El Sr. Romero es nombrado mediante comisión de servicios de carácter voluntario para ocupar un puesto de trabajo en el Ministerio de Defensa, quedando en reserva el puesto de trabajo que desempeñaba con carácter definitivo en el Ministerio de Defensa. ¿En qué situación administrativa será declarado dicho funcionario mientras permanezca en comisión de servicios?:",
+        options: [
+          "Excedencia voluntaria por prestación de servicios en el sector público.",
+          "Servicios especiales.",
+          "Excedencia voluntaria por interés particular.",
+          "Servicio activo."
+        ],
+        correct: 3, // d)
+        explanation: "De acuerdo con el artículo 86.1 del TREBEP y el artículo 64.6 del Real Decreto 364/1995, los funcionarios a quienes se confiera una comisión de servicios se mantienen en la situación administrativa de servicio activo, con reserva del puesto de trabajo de origen y percibiendo la totalidad de sus retribuciones con cargo a los créditos incluidos en los programas en que figuren dotados los puestos de trabajo que realmente desempeñan."
+      },
+      {
+        num: 7,
+        question: "¿Cuánto tiempo podrá permanecer en la citada comisión de servicios?:",
+        options: [
+          "Un año.",
+          "Un año prorrogable por otro.",
+          "Tres años.",
+          "Seis meses improrrogables."
+        ],
+        correct: 1, // b)
+        explanation: "El artículo 64.3 del Real Decreto 364/1995, de 10 de marzo, establece expresamente que las comisiones de servicios tendrán una duración máxima de un año prorrogable por otro en caso de no haberse cubierto el puesto con carácter definitivo."
+      },
+      {
+        num: 8,
+        question: "¿Podrá participar don Antonio Romero en la convocatoria para la provisión de puestos de trabajo por el sistema de concurso de méritos en el Ministerio competente en materia de Justicia?:",
+        options: [
+          "No podrá participar hasta que se dé por finalizada su comisión de servicios.",
+          "No podrá participar hasta que transcurran 2 años desde que obtuvo su puesto de trabajo con carácter definitivo en el Ministerio del Interior.",
+          "Podrá participar sin limitación alguna.",
+          "No podrá participar hasta que transcurran 3 años desde que obtuvo su puesto de trabajo con carácter definitivo en el Ministerio del Interior."
+        ],
+        correct: 1, // b)
+        explanation: "Según el artículo 41.2 del Real Decreto 364/1995, los funcionarios deberán permanecer en cada puesto de trabajo de destino definitivo un mínimo de dos años para poder participar en los concursos de provisión, salvo en el ámbito de una Secretaría de Estado o de un Departamento Ministerial (en defecto de aquélla). Al pretender concursar en noviembre de 2024 a un Ministerio diferente (Justicia) tras haber tomado posesión definitiva en Interior el 12 de junio de 2024, aún no ha cumplido el plazo mínimo de permanencia de dos años."
+      },
+      {
+        num: 9,
+        question: "¿Qué órgano será competente para resolver la convocatoria de libre designación en la que participó Antonio, según la Ley 40/2015?:",
+        options: [
+          "El Ministro.",
+          "La Dirección General de Función Pública.",
+          "El Secretario de Estado competente en materia de Función Pública.",
+          "El Subsecretario."
+        ],
+        correct: 3, // d)
+        explanation: "El artículo 63.1.l) de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público (LRJSP), atribuye a los Subsecretarios la competencia para convocar y resolver los concursos y la libre designación de los puestos de trabajo adscritos al Ministerio que no estén atribuidos expresamente a otros órganos superiores."
+      },
+      {
+        num: 10,
+        question: "¿Se le computará a Antonio el tiempo desempeñado como funcionario interino para la consolidación del grado personal?:",
+        options: [
+          "Sí, en todo caso, dado que se trata de un periodo de trabajo efectivo para la Administración.",
+          "No, en ningún caso se computa el tiempo desempeñado como interino para la consolidación del grado personal.",
+          "Sí se computará una vez adquirida la condición de funcionario de carrera si se le reconocen los servicios previos al amparo de la Ley 70/1978, de 26 de diciembre.",
+          "Solo se le computará si el puesto obtenido como funcionario de carrera es el mismo que desempeñaba como interino."
+        ],
+        correct: 1, // b)
+        explanation: "Conforme al artículo 70 del Real Decreto 364/1995, el grado personal se adquiere por el desempeño de uno o más puestos del nivel correspondiente durante dos años continuados o tres con interrupción en la condición de funcionario de carrera. Los servicios previos como interino reconocidos al amparo de la Ley 70/1978 surten efectos económicos (trienios/antigüedad), pero en ningún caso computan para la adquisición o consolidación del grado personal."
+      },
+      {
+        num: 11,
+        question: "Antonio Romero es nombrado vocal del Tribunal de pruebas selectivas para ingreso en el Cuerpo de Auxiliares, Grupo C, Subgrupo C2, de la Administración General del Estado, formando parte a la vez como miembro de la Comisión de Valoración del Ministerio a la que está adscrito su puesto de trabajo. Asimismo, fuera de su jornada laboral, ayuda en la frutería propiedad de sus padres. ¿Qué actividad de las descritas podrá compatibilizar con el desempeño de su puesto de trabajo?:",
+        options: [
+          "Solo podrá asistir al tribunal de oposiciones por realizarse las sesiones fuera de su jornada de trabajo.",
+          "No podrá realizar ninguna de las actividades descritas por ser declaradas incompatibles de acuerdo con la Ley.",
+          "Podrá realizar todas las actividades descritas por estar legalmente exceptuadas del régimen de incompatibilidades.",
+          "Solo podrá ayudar en la frutería propiedad de sus padres."
+        ],
+        correct: 2, // c)
+        explanation: "El artículo 19 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del Personal al Servicio de las Administraciones Públicas, declara expresamente exceptuadas del régimen de incompatibilidades tanto las actividades derivadas de la Administración del patrimonio personal o familiar (art. 19.a, sin perjuicio de las prohibiciones del art. 12) como la participación en Tribunales calificadores de pruebas selectivas para ingreso en las Administraciones Públicas y en Comisiones de Valoración (art. 19.c)."
+      },
+      {
+        num: 12,
+        question: "Antonio Romero no se muestra conforme con la cantidad percibida por las asistencias como miembro del Tribunal, basándose en que se le han abonado las correspondientes a la categoría tercera de acceso al grupo C, Subgrupo C2, mientras que él pertenece al Cuerpo de Técnicos de Gestión, Grupo A, Subgrupo A2, de la Administración General del Estado. Por tal motivo presenta reclamación ante la Dirección General de la Función Pública, exigiendo el pago de la cantidad que a su juicio le corresponde. ¿A qué categoría corresponderán las asistencias a las que tendrá derecho como miembro del Tribunal?:",
+        options: [
+          "Le corresponderán las asistencias de la categoría tercera: acceso a Cuerpos o Escalas de los grupos C y Agrupaciones Profesionales o categorías de personal laboral asimilables.",
+          "Le corresponderán las asistencias de la categoría segunda: acceso a Cuerpos o Escalas de los grupos A y C o categorías de personal laboral asimilables, a la que pertenece dicho funcionario.",
+          "No tendrá derecho a recibir indemnización por ser obligatoria su asistencia sin remuneración alguna.",
+          "Le corresponderán las asistencias de la categoría primera: acceso a Cuerpos o Escalas del grupo A o categorías de personal laboral asimilables."
+        ],
+        correct: 0, // a)
+        explanation: "Según el artículo 30 y el Anexo IV del Real Decreto 462/2002, de 24 de mayo, sobre indemnizaciones por razón del servicio, la categoría de las asistencias por participación en Tribunales de selección se fija en atención al Grupo o Subgrupo al que pertenezcan los Cuerpos o Escalas objeto de la convocatoria (y no al del miembro del Tribunal). Al tratarse de acceso al Subgrupo C2, corresponde la categoría tercera."
+      },
+      {
+        num: 13,
+        question: "Antonio Romero, en desacuerdo con el resultado de su reclamación ante la Dirección General de la Función Pública, roba un ordenador portátil del departamento en compensación por la diferencia económica. A Antonio se le abre un expediente disciplinario por tales hechos. ¿Cómo calificaría la falta cometida por el mismo y cuál sería su plazo de prescripción?:",
+        options: [
+          "Muy grave y prescribiría a los seis años.",
+          "Grave y prescribiría a los dos años.",
+          "Leve y prescribiría a los seis meses.",
+          "Puede ser grave o muy grave y prescribiría a los tres años."
+        ],
+        correct: 1, // b)
+        explanation: "El artículo 7.1.f) del Real Decreto 33/1986, de 10 de enero (Reglamento de Régimen Disciplinario de los Funcionarios de la Administración del Estado), tipifica como falta grave causar daños graves o sustracción en los locales, material o documentos de los servicios. Conforme al artículo 97.1 del TREBEP, las faltas graves prescriben a los dos años."
+      },
+      {
+        num: 14,
+        question: "¿Qué órgano es el competente para imponer la sanción que corresponde por la comisión de la falta anterior?:",
+        options: [
+          "El Subsecretario.",
+          "El Ministro de la Presidencia, Justicia y Relaciones con las Cortes.",
+          "El Consejo de Ministros.",
+          "El Ministro competente en materia de Función Pública."
+        ],
+        correct: 0, // a)
+        explanation: "De conformidad con el artículo 47.2 del Real Decreto 33/1986 y el artículo 63.1.m) de la Ley 40/2015 (LRJSP), corresponde al Subsecretario del Departamento ministerial en que preste servicios el funcionario (o al Delegado del Gobierno en servicios periféricos) la competencia para imponer sanciones por faltas graves."
+      },
+      {
+        num: 15,
+        question: "¿Quién nombró funcionario de carrera a Antonio Romero?:",
+        options: [
+          "El Director General de la Función Pública.",
+          "El Subsecretario.",
+          "El Ministro competente en materia de Función Pública.",
+          "El Secretario de Estado competente en materia de Función Pública."
+        ],
+        correct: 3, // d)
+        explanation: "Según el artículo 62.1.b) de la Ley 40/2015 (LRJSP) y el artículo 25 del Real Decreto 364/1995, corresponde al Secretario de Estado competente en materia de Función Pública nombrar a los funcionarios de carrera que superen las pruebas selectivas para el ingreso en Cuerpos o Escalas adscritos a la Secretaría de Estado (como el Cuerpo de Técnicos de Gestión de Administración General, Subgrupo A2)."
+      },
+      {
+        num: 16,
+        question: "¿Cuándo se producirá la cancelación de la anotación efectuada por la falta cometida por Antonio Romero?:",
+        options: [
+          "A los dos años de su cumplimiento.",
+          "A los seis años de su cumplimiento.",
+          "A los seis meses de su cumplimiento.",
+          "A los tres años de su cumplimiento."
+        ],
+        correct: 0, // a)
+        explanation: "El artículo 52 del Real Decreto 33/1986 (Reglamento de Régimen Disciplinario) establece que las sanciones disciplinarias se anotarán en el Registro Central de Personal y se cancelarán de oficio o a instancia del interesado transcurridos seis meses para las faltas leves, dos años para las faltas graves y seis años para las faltas muy graves, contados desde el cumplimiento de la sanción."
+      },
+      {
+        num: 17,
+        question: "En la resolución por la que se incoe el procedimiento se nombrará instructor, ¿qué requisitos debe reunir?:",
+        options: [
+          "Ser funcionario que ostente la condición de Delegado Sindical.",
+          "Ser funcionario perteneciente al mismo Cuerpo o Escala del inculpado.",
+          "Ser funcionario perteneciente a un Cuerpo o Escala de igual o superior Grupo al del inculpado.",
+          "El instructor no necesita ser funcionario."
+        ],
+        correct: 2, // c)
+        explanation: "El artículo 30.1 del Real Decreto 33/1986, de 10 de enero (Reglamento de Régimen Disciplinario), dispone literalmente que en la resolución por la que se incoe el procedimiento se nombrará instructor, que deberá ser un funcionario público perteneciente a un Cuerpo o Escala de igual o superior Grupo al del inculpado."
+      },
+      {
+        num: 18,
+        question: "Según el Real Decreto Legislativo 5/2015, de 30 de octubre, por el que se aprueba el Texto Refundido de la Ley del Estatuto Básico del Empleado Público, la potestad disciplinaria se ejercerá de acuerdo con los siguientes principios:",
+        options: [
+          "De proporcionalidad, aplicable a la clasificación de las infracciones pero no a las sanciones.",
+          "De presunción de inocencia.",
+          "De retroactividad de las disposiciones sancionadoras no favorables y de retroactividad de las favorables al presunto infractor.",
+          "De inculpabilidad."
+        ],
+        correct: 1, // b)
+        explanation: "El artículo 94.2 del Real Decreto Legislativo 5/2015 (TREBEP) establece que la potestad disciplinaria se ejercerá conforme a los principios de: legalidad y tipicidad; irretroactividad de las disposiciones sancionadoras no favorables y retroactividad de las favorables; proporcionalidad (aplicable tanto a infracciones como a sanciones); culpabilidad; y presunción de inocencia."
+      },
+      {
+        num: 19,
+        question: "Queda exceptuada del régimen de incompatibilidades de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del Personal al Servicio de las Administraciones Públicas, la siguiente actividad:",
+        options: [
+          "El ejercicio como profesor universitario, aunque sea a tiempo completo o parcial.",
+          "El desempeño de cargos retribuidos como miembros de Corporaciones locales en régimen de dedicación exclusiva o a tiempo parcial.",
+          "La participación en Tribunales calificadores de pruebas selectivas para ingreso en las Administraciones Públicas.",
+          "El ejercicio retribuido del cargo de Vocal en Junta rectoras de Mutualidades o Patronatos de funcionarios."
+        ],
+        correct: 2, // c)
+        explanation: "El artículo 19.c) de la Ley 53/1984, de 26 de diciembre, incluye expresamente entre las actividades exceptuadas del régimen de incompatibilidades la participación en Tribunales calificadores de pruebas selectivas para ingreso en las Administraciones Públicas (junto con la participación en comisiones de evaluación o exámenes)."
+      },
+      {
+        num: 20,
+        question: "Cuando una suspensión de funciones implique la pérdida de puesto de trabajo, el funcionario deberá solicitar el reingreso al servicio activo:",
+        options: [
+          "Cuando se extinga la responsabilidad penal, no siendo necesario que se extinga la responsabilidad disciplinaria.",
+          "Inmediatamente después de cumplirse el período de sanción impuesto.",
+          "Con un mes de antelación a la finalización del período de duración de la suspensión.",
+          "En el plazo de dos meses a partir de la fecha en la que se cumpla el período de suspensión."
+        ],
+        correct: 2, // c)
+        explanation: "De conformidad con el artículo 62.2 del Real Decreto 365/1995, de 10 de marzo (Reglamento de Situaciones Administrativas de los Funcionarios Civiles de la AGE), el funcionario declarado en situación de suspensión firme que haya conllevado la pérdida del puesto de trabajo deberá solicitar el reingreso al servicio activo con un mes de antelación a la finalización del período de duración de la suspensión."
+      }
+    ];
+
+    const letters = ["a)", "b)", "c)", "d)"];
+    const quizForm = document.getElementById("quizForm");
+    const progressFill = document.getElementById("progressFill");
+    const progressLabel = document.getElementById("progressLabel");
+    const resultsPanel = document.getElementById("resultsPanel");
+    const gradeBtn = document.getElementById("gradeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    // Modal Elements
+    const openModalBtn = document.getElementById("openModalBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const caseModal = document.getElementById("caseModal");
+    const modalCaseBody = document.getElementById("modalCaseBody");
+    const caseTextSource = document.getElementById("caseTextSource");
+
+    modalCaseBody.innerHTML = caseTextSource.innerHTML;
+
+    openModalBtn.addEventListener("click", () => caseModal.classList.add("open"));
+    closeModalBtn.addEventListener("click", () => caseModal.classList.remove("open"));
+    caseModal.addEventListener("click", (e) => {
+      if (e.target === caseModal) caseModal.classList.remove("open");
+    });
+
+    let isGraded = false;
+
+    function renderQuiz() {
+      quizForm.innerHTML = "";
+      quizData.forEach((item, qIdx) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${qIdx}`;
+
+        const optionsHTML = item.options
+          .map(
+            (optText, oIdx) => `
+            <label class="option-label" id="opt-${qIdx}-${oIdx}">
+              <input type="radio" name="question_${qIdx}" value="${oIdx}" />
+              <span class="option-letter">${letters[oIdx]}</span>
+              <span class="option-text">${optText}</span>
+            </label>
+          `
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="question-top">
+            <div class="question-title">
+              <span class="q-num">${item.num}</span>${item.question}
+            </div>
+            <span class="status-tag" id="status-${qIdx}"></span>
+          </div>
+          <div class="options-group" role="radiogroup" aria-label="Pregunta ${item.num}">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-box" id="exp-${qIdx}">
+            <div class="explanation-title">⚖️ Fundamentación Jurídica (AGE)</div>
+            <div>${item.explanation}</div>
+          </div>
+        `;
+
+        quizForm.appendChild(card);
+      });
+
+      // Listen for selection changes to update progress & visual active state
+      quizForm.addEventListener("change", (e) => {
+        if (isGraded) return;
+        if (e.target.type === "radio") {
+          const name = e.target.name;
+          const qIdx = parseInt(name.split("_")[1], 10);
+          document.querySelectorAll(`#q-card-${qIdx} .option-label`).forEach((lbl) => {
+            lbl.classList.remove("selected");
+          });
+          e.target.closest(".option-label").classList.add("selected");
+          updateProgress();
+        }
+      });
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      quizData.forEach((_, idx) => {
+        if (document.querySelector(`input[name="question_${idx}"]:checked`)) {
+          answered++;
+        }
+      });
+      const pct = Math.round((answered / quizData.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressLabel.textContent = `${answered} / ${quizData.length}`;
+    }
+
+    function gradeTest() {
+      isGraded = true;
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let blankCount = 0;
+
+      quizData.forEach((item, qIdx) => {
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const statusTag = document.getElementById(`status-${qIdx}`);
+        const expBox = document.getElementById(`exp-${qIdx}`);
+        const selectedInput = document.querySelector(`input[name="question_${qIdx}"]:checked`);
+        const allOptionLabels = card.querySelectorAll(".option-label");
+
+        // Reset previous state classes
+        card.classList.remove("card-correct", "card-incorrect", "card-blank");
+        statusTag.className = "status-tag show";
+        allOptionLabels.forEach((lbl) => {
+          lbl.classList.add("disabled");
+          lbl.classList.remove("selected", "opt-correct", "opt-incorrect", "opt-solution");
+          const oldPill = lbl.querySelector(".opt-pill");
+          if (oldPill) oldPill.remove();
+        });
+
+        const correctLabel = document.getElementById(`opt-${qIdx}-${item.correct}`);
+
+        if (!selectedInput) {
+          // Blank answer -> highlight correct in BLUE
+          blankCount++;
+          card.classList.add("card-blank");
+          statusTag.classList.add("blank");
+          statusTag.textContent = "En blanco";
+
+          correctLabel.classList.add("opt-solution");
+          correctLabel.insertAdjacentHTML("beforeend", `<span class="opt-pill blue">Correcta</span>`);
+        } else {
+          const userChoice = parseInt(selectedInput.value, 10);
+          const chosenLabel = document.getElementById(`opt-${qIdx}-${userChoice}`);
+
+          if (userChoice === item.correct) {
+            // Correct answer -> highlight in GREEN
+            correctCount++;
+            card.classList.add("card-correct");
+            statusTag.classList.add("correct");
+            statusTag.textContent = "✔ Correcta";
+
+            chosenLabel.classList.add("opt-correct");
+            chosenLabel.insertAdjacentHTML("beforeend", `<span class="opt-pill green">Acierto</span>`);
+          } else {
+            // Incorrect answer -> highlight user choice in RED and actual correct in BLUE
+            incorrectCount++;
+            card.classList.add("card-incorrect");
+            statusTag.classList.add("incorrect");
+            statusTag.textContent = "✘ Incorrecta";
+
+            chosenLabel.classList.add("opt-incorrect");
+            chosenLabel.insertAdjacentHTML("beforeend", `<span class="opt-pill red">Tu respuesta</span>`);
+
+            correctLabel.classList.add("opt-solution");
+            correctLabel.insertAdjacentHTML("beforeend", `<span class="opt-pill blue">Correcta</span>`);
+          }
+        }
+
+        // Show motivated legal explanation
+        expBox.classList.add("visible");
+      });
+
+      // Update Results Panel
+      document.getElementById("resCorrect").textContent = correctCount;
+      document.getElementById("resIncorrect").textContent = incorrectCount;
+      document.getElementById("resBlank").textContent = blankCount;
+
+      const accuracy = Math.round((correctCount / quizData.length) * 100);
+      const rawNet = Math.max(0, correctCount - incorrectCount / 3);
+      const netOnTen = ((rawNet / quizData.length) * 10).toFixed(2).replace(".", ",");
+
+      document.getElementById("resPercent").textContent = `${accuracy}%`;
+      document.getElementById("resNetScore").textContent = `${netOnTen} / 10`;
+
+      resultsPanel.classList.add("visible");
+      resultsPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetTest() {
+      isGraded = false;
+      quizForm.reset();
+
+      quizData.forEach((_, qIdx) => {
+        const card = document.getElementById(`q-card-${qIdx}`);
+        const statusTag = document.getElementById(`status-${qIdx}`);
+        const expBox = document.getElementById(`exp-${qIdx}`);
+
+        card.classList.remove("card-correct", "card-incorrect", "card-blank");
+        statusTag.className = "status-tag";
+        statusTag.textContent = "";
+        expBox.classList.remove("visible");
+
+        card.querySelectorAll(".option-label").forEach((lbl) => {
+          lbl.classList.remove("disabled", "selected", "opt-correct", "opt-incorrect", "opt-solution");
+          const pill = lbl.querySelector(".opt-pill");
+          if (pill) pill.remove();
+        });
+      });
+
+      resultsPanel.classList.remove("visible");
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    gradeBtn.addEventListener("click", gradeTest);
+    resetBtn.addEventListener("click", resetTest);
+
+    // Initialize
+    renderQuiz();
+    updateProgress();
+  </script>
+</body>
+</html>
